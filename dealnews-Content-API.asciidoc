@@ -1,0 +1,58 @@
+== API Endpoint
+The base endpoint for all methods is
+----
+http://ask.dealnews.com
+----
+== Authentication
+An API key is required for access to the dealnews API. This key is the same as the refcode used in earlier versions of the API. +
+Simply include your API key from your account as a X-dealnews-Key in your header. e.g.,
+----
+GET /some/path
+         X-dealnews-Key: your-key-here
+----
+== Return Data Formatting
+Available formats for return data are HTML, JSON, and XML. Use the Content-accept parameter in your request header to receive the data in the format requested. For example
+
+----
+   Content-accept: application/json
+----
+
+or
+
+----
+   Content-accept: text/html
+----
+
+or
+
+----
+   Content-accept: text/xml
+----
+== Common Inputs
+
+== Errors
+
+== Deals
+
+Today's Deals
+----
+GET /deals
+----
+*Sample Call*
+----
+    GET /deals
+    X-dealnews-Key: your-key-here
+    Content-accept: application/json
+----
+*Sample Response Header*
+----
+HTTP/1.1 200 OK
+Content-Type: application/json
+----
+*Sample Response Body*
+----
+{
+   "headline":"Here is some headline text",
+   "url":"dealnews.com/url/to/the/deal"
+}
+----
