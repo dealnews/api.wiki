@@ -1,15 +1,19 @@
 == API Endpoint
 The base endpoint for all methods is
+
 ----
 http://ask.dealnews.com
 ----
+
 == Authentication
 An API key is required for access to the dealnews API. This key is the same as the refcode used in earlier versions of the API. +
 Simply include your API key from your account as a X-dealnews-Key in your header. e.g.,
+
 ----
 GET /some/path
          X-dealnews-Key: your-key-here
 ----
+
 == Return Data Formatting
 Available formats for return data are HTML, JSON, and XML. Use the Content-accept parameter in your request header to receive the data in the format requested. For example
 
@@ -28,31 +32,90 @@ or
 ----
    Content-accept: text/xml
 ----
-== Common Inputs
 
 == Errors
 
-== Deals
+== Metadata
 
+=== Stores
+A call to stores will yield a complete list of stores for which we provide deals.
+
+----
+GET /stores
+----
+
+=== Categories
+A call to categories will yield a complete list of categories in which we group deals.
+
+----
+GET /categories
+----
+
+== Web Content
+
+=== Common Inputs
+* sort
+* cats
+* stores
+* start
+* limit
+
+=== Deals
 Today's Deals
+
 ----
 GET /deals
 ----
+
+Extended List of Deals +
+This requires specification of one or more of the following options
+* cats
+* stores
+* keywords
+
+----
+GET /deals/all
+----
+
 *Sample Call*
+
 ----
     GET /deals
     X-dealnews-Key: your-key-here
     Content-accept: application/json
 ----
+
 *Sample Response Header*
+
 ----
 HTTP/1.1 200 OK
 Content-Type: application/json
 ----
+
 *Sample Response Body*
+
 ----
 {
    "headline":"Here is some headline text",
    "url":"dealnews.com/url/to/the/deal"
 }
+----
+
+=== Coupons
+
+----
+GET /coupons
+----
+
+=== Features
+
+----
+GET /features
+----
+
+== Local Content
+Local content can be retrieved by prepending 'local' to any of the calls described above. In addition, locality in the form of a zip code must be appended to the call as well. For example, to retrieve local deals for Huntsville AL, the following call would be made
+
+----
+GET /local/deals/35806
 ----
