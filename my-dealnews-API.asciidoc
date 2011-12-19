@@ -1,0 +1,74 @@
+== API Endpoint
+The base endpoint for all methods is
+
+----
+http://my.dealnews.com
+----
+
+== Authentication
+
+== Return Data Formatting
+Available formats for return data are HTML, JSON, and XML. Use the Content-accept parameter in your request header to receive the data in the format requested. For example
+
+----
+   Content-accept: application/json
+----
+
+or
+
+----
+   Content-accept: text/html
+----
+
+or
+
+----
+   Content-accept: text/xml
+----
+
+== Errors
+
+== Profile
+Show profile information: Name, Address, e-mail address
+
+----
+GET /profile
+----
+
+== Newsletters
+
+----
+GET /newsletter
+----
+
+=== Update Newsletter Preferences
+
+----
+PUT /newsletter/<id>/enabled=[on|off]
+----
+
+== Alerts
+Display list of alerts for user
+
+----
+GET /alert
+----
+
+=== Alert Details
+Get details on a specific alert 
+
+----
+GET /alert/<id>
+----
+
+=== Update Alert
+
+----
+PUT /alert/<id>/param=value
+----
+
+=== Create new alert
+
+----
+POST /alert
+----
