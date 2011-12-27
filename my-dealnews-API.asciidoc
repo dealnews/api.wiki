@@ -28,14 +28,24 @@ or
 
 == Errors
 
-== Profile
-Show profile information: Name, Address, e-mail address
+== Account
+
+=== Show account information: Name, Address, e-mail address
 
 ----
-GET /profile
+GET /account
 ----
+
+=== Update account information
+
+PUT /account
+
+=== Create new account
+
+POST /account
 
 == Newsletters
+Returns a list of newsletters and a flag indicating whether or not the user receives it.
 
 ----
 GET /newsletter
@@ -48,7 +58,7 @@ PUT /newsletter/<id>/enabled=[on|off]
 ----
 
 == Alerts
-Display list of alerts for user
+Returns a list of alerts for the user
 
 ----
 GET /alert
