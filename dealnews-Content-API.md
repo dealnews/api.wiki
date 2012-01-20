@@ -63,6 +63,7 @@ A call to categories will yield a complete list of categories in which we group 
 ### Extended List of Deals
 
 This requires specification of one or more of the following options
+
 * cats
 * stores
 * keywords
