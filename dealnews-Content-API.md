@@ -60,19 +60,9 @@ A call to categories will yield a complete list of categories in which we group 
 
     GET /deals
 
-### Extended List of Deals
-
-This requires specification of one or more of the following options
-
-* cats
-* stores
-* keywords
-
-    GET /deals/all
-
 *Sample Call*
 
-    GET /deals
+    GET /deals/
     Authentication: DN your-key-here:message-signature-here
     Content-Accept: application/json
 
@@ -87,6 +77,16 @@ This requires specification of one or more of the following options
         "headline":"Here is some headline text",
         "url":"dealnews.com/url/to/the/deal"
     }
+
+### Extended List of Deals
+
+    GET /deals/all
+
+This request requires specification of one or more of the following options
+
+* cats
+* stores
+* keywords
 
 ## Coupons
 
