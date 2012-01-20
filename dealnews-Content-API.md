@@ -1,77 +1,63 @@
-== API Endpoint
+# API Endpoint
 The base endpoint for all methods is
 
-----
-https://ask.dealnews.com
-----
+    https://ask.dealnews.com
 
 Note that *all* API requests *must* use HTTPS.
 
-== Request Headers
+# Request Headers
 
-=== HTTP Verbs
-The dealnews API uses a RESTish style interface. The only HTTP verbs supported are GET and POST. PUT and DELETE are not supported.
+## HTTP Verbs
+The dealnews API uses a REST_ish_ style interface. The only HTTP verbs supported are GET and POST. **PUT and DELETE are not supported**.
 
-=== Authentication
+## Authentication
 An API key and message signature is required for access to the dealnews API. The API key is provided by dealnews and the message signature is a HMAC (Hash Message Authentication Code) generated from the request string and your private key (also provided by dealnews). http://github.com/dealnews/api/wiki/dealnews-HMAC[Here are instructions] on generating signatures using your private key.
 
-----
-GET /some/path
-Authentication: DN your-key-here:message-signature-here
-----
+    GET /some/path
+    Authentication: DN your-key-here:message-signature-here
 
-== Return Data Formatting
-Available formats for return data are HTML, JSON, and XML. Use the Content-accept parameter in your request header to receive the data in the format requested. For example
+## Return Data Formatting
+Data formatting is specified by providing the Content-accept header. The output format will default to application/json if this header is not provided. Available formats for return data are JSON, HTML and XML as shown below:
 
-----
-   Content-accept: application/json
-----
+    Content-accept: application/json
 
 or
 
-----
-   Content-accept: text/html
-----
+    Content-accept: text/html
 
 or
 
-----
-   Content-accept: text/xml
-----
+    Content-accept: text/xml
 
-== Errors
+# Errors
 
-== Metadata
+# Common Request Inputs
 
-=== Stores
+# Metadata
+
+## Stores
 A call to stores will yield a complete list of stores for which we provide deals.
 
-----
-GET /stores
-----
+    GET /stores
 
-=== Categories
+## Categories
 A call to categories will yield a complete list of categories in which we group deals.
 
-----
-GET /categories
-----
+    GET /categories
 
-== Web Content
+# Web Content
 
-=== Common Inputs
+## Common Inputs
 * sort
 * cats
 * stores
 * start
 * limit
 
-=== Deals
+## Deals
 Today's Deals
 
-----
-GET /deals
-----
+    GET /deals
 
 Extended List of Deals +
 This requires specification of one or more of the following options
@@ -79,49 +65,35 @@ This requires specification of one or more of the following options
 * stores
 * keywords
 
-----
-GET /deals/all
-----
+    GET /deals/all
 
 *Sample Call*
 
-----
     GET /deals
-    X-dealnews-Key: your-key-here
+    Authentication: DN your-key-here:message-signature-here
     Content-accept: application/json
-----
 
 *Sample Response Header*
 
-----
-HTTP/1.1 200 OK
-Content-Type: application/json
-----
+    HTTP/1.1 200 OK
+    Content-Type: application/json
 
 *Sample Response Body*
 
-----
-{
-   "headline":"Here is some headline text",
-   "url":"dealnews.com/url/to/the/deal"
-}
-----
+    {
+        "headline":"Here is some headline text",
+        "url":"dealnews.com/url/to/the/deal"
+    }
 
-=== Coupons
+## Coupons
 
-----
-GET /coupons
-----
+    GET /coupons
 
-=== Features
+## Features
 
-----
-GET /features
-----
+    GET /features
 
-== Local Content
+# Local Content
 Local content can be retrieved by prepending 'local' to any of the calls described above. In addition, locality in the form of a zip code must be appended to the call as well. For example, to retrieve local deals for Huntsville AL, the following call would be made
 
-----
-GET /local/deals/35806
-----
+    GET /local/deals/35806
