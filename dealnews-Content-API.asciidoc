@@ -2,16 +2,22 @@
 The base endpoint for all methods is
 
 ----
-http://ask.dealnews.com
+https://ask.dealnews.com
 ----
 
-== Authentication
-An API key is required for access to the dealnews API. This key is the same as the refcode used in earlier versions of the API. +
-Simply include your API key from your account as a X-dealnews-Key in your header. e.g.,
+Note that *all* API requests *must* use HTTPS.
+
+== Request Headers
+
+=== HTTP Verbs
+The dealnews API uses a RESTish style interface. The only HTTP verbs supported are GET and POST. PUT and DELETE are not supported.
+
+=== Authentication
+An API key and message signature is required for access to the dealnews API. The API key is provided by dealnews and the message signature is a HMAC (Hash Message Authentication Code) generated from the request string and your private key (also provided by dealnews). http://github.com/dealnews/api/wiki/dealnews-HMAC[Here are instructions] on generating signatures using your private key.
 
 ----
 GET /some/path
-         X-dealnews-Key: your-key-here
+Authentication: DN your-key-here:message-signature-here
 ----
 
 == Return Data Formatting
