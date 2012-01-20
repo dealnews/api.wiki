@@ -17,17 +17,17 @@ An API key and message signature is required for access to the dealnews API. The
     Authentication: DN your-key-here:message-signature-here
 
 ## Return Data Formatting
-Data formatting is specified by providing the Content-accept header. The output format will default to application/json if this header is not provided. Available formats for return data are JSON, HTML and XML as shown below:
+Data formatting is specified by providing the Content-Accept header. The output format will default to application/json if this header is not provided. Available formats for return data are JSON, HTML and XML as shown below:
 
-    Content-accept: application/json
-
-or
-
-    Content-accept: text/html
+    Content-Accept: application/json
 
 or
 
-    Content-accept: text/xml
+    Content-Accept: text/html
+
+or
+
+    Content-Accept: text/xml
 
 # Errors
 
@@ -55,11 +55,13 @@ A call to categories will yield a complete list of categories in which we group 
 * limit
 
 ## Deals
-Today's Deals
+
+### Today's Deals
 
     GET /deals
 
-Extended List of Deals +
+### Extended List of Deals
+
 This requires specification of one or more of the following options
 * cats
 * stores
@@ -71,7 +73,7 @@ This requires specification of one or more of the following options
 
     GET /deals
     Authentication: DN your-key-here:message-signature-here
-    Content-accept: application/json
+    Content-Accept: application/json
 
 *Sample Response Header*
 
