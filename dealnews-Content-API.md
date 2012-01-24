@@ -17,7 +17,7 @@ An API key and message signature is required for access to the dealnews API. The
     Authentication: DN your-key-here:message-signature-here
 
 ## Return Data Formatting
-Data formatting is specified by providing the Content-Accept header. The output format will default to application/json if this header is not provided. Available formats for return data are JSON, HTML and XML as shown below:
+The API's output data format is specified by providing the Content-Accept header. The output format will default to application/json if this header is not provided. Available formats for return data are JSON, HTML and XML as shown below:
 
     Content-Accept: application/json
 
