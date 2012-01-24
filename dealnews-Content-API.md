@@ -1,4 +1,4 @@
-# API Endpoint
+# Public API Endpoint
 The base endpoint for all methods is
 
     https://ask.dealnews.com
