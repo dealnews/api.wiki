@@ -38,12 +38,12 @@ or
 ## Stores
 Get the stores corresponding to today's deals.
 
-<font color="green">`GET`</font>`/stores`
+   <font color="green">`GET`</font>`/stores`
 
 ## Categories
 A call to categories will yield a complete list of categories in which we group deals.
 
-    GET /categories
+    <font color="green">`GET`</font>`/categories`
 
 # Web Content
 
