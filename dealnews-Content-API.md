@@ -36,9 +36,9 @@ or
 # Metadata
 
 ## Stores
-A call to stores will yield a complete list of stores for which we provide deals.
+Get the stores corresponding to today's deals.
 
-    GET /stores
+<font color="green">`GET`</font>`/stores`
 
 ## Categories
 A call to categories will yield a complete list of categories in which we group deals.
