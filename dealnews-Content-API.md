@@ -35,15 +35,18 @@ or
 
 # Metadata
 
+## Common Inputs
+* extended - Retrieve metadata for deals which dealnews considers current.
+
 ## Stores
 Get the stores corresponding to today's deals.
 
-<font color="green">`GET`</font>`/stores`
+    GET /stores
 
 ## Categories
-A call to categories will yield a complete list of categories in which we group deals.
+Get the categories corresponding to today's deals.
 
-<font color="green">`GET`</font>`/categories`
+    GET /categories
 
 # Web Content
 
