@@ -88,14 +88,22 @@ Retrieve extended details for a deal.
 
     GET /deal/<deal id>
 
-## <font color="green">Coupons</font>
+### <font color="green">Local Deals</font>
+Local deals can be retrieved by prepending 'local' to the deal API call. In addition, the locale in the form of a zip code must be appended to the call.
+
+    GET /local/deal/<zip code>
+
+## Coupons
+
+<font color="red">TODO: do we need similar options for coupons like we do for deals? e.g., current, blackfriday, etc? Similarly, does 'local' apply for coupons?</font>
+
+### <font color="green">Coupons</font>
 
     GET /coupon
 
-## <font color="green">Local Content</font>
-Local content can be retrieved by prepending 'local' to either of the calls described above. In addition, the locale in the form of a zip code must be appended to the call.
+### <font color="green">Coupon Details</font>
 
-    GET /local/<deal or coupon>/<zip code>
+    GET /coupon/<coupon id>
 
 # Other Stuffs
 
