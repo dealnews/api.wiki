@@ -98,10 +98,12 @@ Local deals can be retrieved by prepending 'local' to the deal API call. In addi
 <font color="red">TODO: do we need similar options for coupons like we do for deals? e.g., current, blackfriday, etc? Similarly, does 'local' apply for coupons?</font>
 
 ### <font color="green">Coupons</font>
+Retrieve a list of coupons.
 
     GET /coupon
 
 ### <font color="green">Coupon Details</font>
+Retrieve extended details for a coupon.
 
     GET /coupon/<coupon id>
 
