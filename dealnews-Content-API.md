@@ -30,63 +30,17 @@ or
     Content-Accept: text/xml
 
 # Errors
+TBD
 
-# Metadata
-
-## Stores
-
-### Stores for Today's Deals
-Retrieve a list of stores corresponding to today's deals.
-
-    GET /store
-
-### Stores for Current Deals
-Retrieve a list of stores corresponding to deals which dealnews considers current.
-
-    GET /store/current
-
-### All Stores
-Retrieve all the stores available.
-
-    GET /store/all
-
-#### Optional Parameters
-* lct - only retrieve stores that have been added since the time specified
-
-## Store Details
-Retrieve extended details for a store.
-
-    GET /store/<store id>
-
-## Categories
-
-### Categories for Today's Deals
-Retrieve a list of categories corresponding to today's deals.
-
-    GET /category
-
-### Categories for Current Deals
-Retrieve a list of categories corresponding to deals which dealnews considers current.
-
-    GET /category/current
-
-### All Categories
-Retrieve all categories available.
-
-    GET /category/all
-
-#### Optional Parameters
-* lct - only retrieve stores that have been added since the time specified
-
-# Web Content
+# Primary Content (Deals and Coupons)
 
 ## Common Inputs
-* extended
-* sort
-* cats
-* stores
-* start
-* limit
+* cats - comma-separated list of category ids
+* stores - comma-separated list of store ids
+* keywords - comma-separated list of keywords
+* sort - one of 'time', 'hottness' or 'expiration'
+* start - used for pagination; retrieve data starting at the provided index
+* limit - used for pagination; retrieve only the specified number of results
 
 ## Deals
 
@@ -138,6 +92,58 @@ Retrieve extended details on a deal.
 
     GET /coupon
 
+## Local Content
+Local content can be retrieved by prepending 'local' to any of the calls described above. In addition, the locale in the form of a zip code must be appended to the call. For example, to retrieve local deals for Huntsville AL, the following call would be made
+
+    GET /local/deals/35806
+
+# Other Stuffs
+
+## Stores
+
+### Stores for Today's Deals
+Retrieve a list of stores corresponding to today's deals.
+
+    GET /store
+
+### Stores for Current Deals
+Retrieve a list of stores corresponding to deals which dealnews considers current.
+
+    GET /store/current
+
+### All Stores
+Retrieve all the stores available.
+
+    GET /store/all
+
+#### Optional Parameters
+* lct - only retrieve stores that have been added since the time specified
+
+### Store Details
+Retrieve extended details for a store.
+
+    GET /store/<store id>
+
+## Categories
+
+### Categories for Today's Deals
+Retrieve a list of categories corresponding to today's deals.
+
+    GET /category
+
+### Categories for Current Deals
+Retrieve a list of categories corresponding to deals which dealnews considers current.
+
+    GET /category/current
+
+### All Categories
+Retrieve all categories available.
+
+    GET /category/all
+
+### Optional Parameters
+* lct - only retrieve stores that have been added since the time specified
+
 ## Features
 
     GET /feature
@@ -153,8 +159,3 @@ Retrieve extended details on a deal.
 ## Sweepstakes
 
     GET /sweepstake
-
-# Local Content
-Local content can be retrieved by prepending 'local' to any of the calls described above. In addition, locality in the form of a zip code must be appended to the call as well. For example, to retrieve local deals for Huntsville AL, the following call would be made
-
-    GET /local/deals/35806
