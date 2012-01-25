@@ -53,6 +53,7 @@ Update account information. POST data must include key-value pairs of the data t
 * message format
 * newsletter subscriptions
 
+
     POST /user/<user id>
 
 ## <font color="green">Delete Account</font>
@@ -78,6 +79,7 @@ Update alert information. POST data must include key-value pairs of the data to 
 * category
 * email
 * mobile <font color="red">Should we allow for device-specific alerts?</font>
+
 
     POST /user/<user id>/alert/<alert id>
 
