@@ -46,6 +46,7 @@ Retrieve account information. Also retrieves newsletters and alerts.
 
 ## <font color="green">Update Account Information</font>
 Update account information. POST data must include key-value pairs of the data to be updated. Valid keys are:
+
 * name
 * email
 * address
@@ -71,6 +72,7 @@ Retrieves details for a specific alert.
 
 ## <font color="green">Update Alert</font>
 Update alert information. POST data must include key-value pairs of the data to be updated. Valid keys are:
+
 * store
 * keywords
 * category
@@ -79,7 +81,7 @@ Update alert information. POST data must include key-value pairs of the data to 
 
     POST /user/<user id>/alert/<alert id>
 
-## <font color="gren">Create Alert</font>
+## <font color="green">Create Alert</font>
 Create a new alert. POST data must include key-value paris of the new alert data. Valid keys are same as for "Update Alert" above.
 
     POST /user/<user id>/alert
