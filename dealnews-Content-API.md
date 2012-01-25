@@ -31,26 +31,57 @@ or
 
 # Errors
 
-# Common Request Inputs
-
 # Metadata
 
-## Common Inputs
-* extended - Retrieve metadata for deals which dealnews considers current.
-
 ## Stores
-Get the stores corresponding to today's deals.
 
-    GET /stores
+### Stores for Today's Deals
+Retrieve a list of stores corresponding to today's deals.
+
+    GET /store
+
+### Stores for Current Deals
+Retrieve a list of stores corresponding to deals which dealnews considers current.
+
+    GET /store/current
+
+### All Stores
+Retrieve all the stores available.
+
+    GET /store/all
+
+#### Optional Parameters
+* lct - only retrieve stores that have been added since the time specified
+
+## Store Details
+Retrieve extended details for a store.
+
+    GET /store/<store id>
 
 ## Categories
-Get the categories corresponding to today's deals.
 
-    GET /categories
+### Categories for Today's Deals
+Retrieve a list of categories corresponding to today's deals.
+
+    GET /category
+
+### Categories for Current Deals
+Retrieve a list of categories corresponding to deals which dealnews considers current.
+
+    GET /category/current
+
+### All Categories
+Retrieve all categories available.
+
+    GET /category/all
+
+#### Optional Parameters
+* lct - only retrieve stores that have been added since the time specified
 
 # Web Content
 
 ## Common Inputs
+* extended
 * sort
 * cats
 * stores
@@ -60,12 +91,13 @@ Get the categories corresponding to today's deals.
 ## Deals
 
 ### Today's Deals
+Retrieve a list of today's deals.
 
-    GET /deals
+    GET /deal
 
 *Sample Call*
 
-    GET /deals/
+    GET /deal
     Authentication: DN your-key-here:message-signature-here
     Content-Accept: application/json
 
@@ -81,23 +113,46 @@ Get the categories corresponding to today's deals.
         "url":"dealnews.com/url/to/the/deal"
     }
 
-### Extended List of Deals
+### Current Deals
+Retrieve a list of deals which dealnews considers current.
 
-    GET /deals/all
+    GET /deal/current
 
 This request requires specification of one or more of the following options
 
-* cats
-* stores
-* keywords
+* cats - a comma-separated list of category ids
+* stores - a comma-separated list of store ids
+* keywords - a comma-separated list of keywords
+
+### Black Friday Deals
+Retrieve a list of black friday deals.
+
+    GET /deal/blackfriday
+
+### Deal Details
+Retrieve extended details on a deal.
+
+    GET /deal/<deal id>
 
 ## Coupons
 
-    GET /coupons
+    GET /coupon
 
 ## Features
 
-    GET /features
+    GET /feature
+
+## Articles
+
+    GET /article
+
+## Manufacturers
+
+    GET /manufacturer
+
+## Sweepstakes
+
+    GET /sweepstake
 
 # Local Content
 Local content can be retrieved by prepending 'local' to any of the calls described above. In addition, locality in the form of a zip code must be appended to the call as well. For example, to retrieve local deals for Huntsville AL, the following call would be made
