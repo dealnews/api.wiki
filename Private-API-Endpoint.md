@@ -53,6 +53,7 @@ Update account information. POST data must include key-value pairs of the data t
 * message format
 * newsletter subscriptions
 
+[Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
 
     POST /user/<user id>
 
@@ -80,6 +81,7 @@ Update alert information. POST data must include key-value pairs of the data to 
 * email
 * mobile <font color="red">Should we allow for device-specific alerts?</font>
 
+[Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
 
     POST /user/<user id>/alert/<alert id>
 
