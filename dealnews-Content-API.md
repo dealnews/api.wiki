@@ -44,7 +44,7 @@ TBD
 
 ## Deals
 
-### Today's Deals
+### <font color="green">Today's Deals</font>
 Retrieve a list of today's deals.
 
     GET /deal
@@ -67,7 +67,7 @@ Retrieve a list of today's deals.
         "url":"dealnews.com/url/to/the/deal"
     }
 
-### Current Deals
+### <font color="green">Current Deals</font>
 Retrieve a list of deals which dealnews considers current.
 
     GET /deal/current
@@ -78,40 +78,40 @@ This request requires specification of one or more of the following options
 * stores - a comma-separated list of store ids
 * keywords - a comma-separated list of keywords
 
-### Black Friday Deals
+### <font color="green">Black Friday Deals</font>
 Retrieve a list of black friday deals.
 
     GET /deal/blackfriday
 
-### Deal Details
+### <font color="green">Deal Details</font>
 Retrieve extended details for a deal.
 
     GET /deal/<deal id>
 
-## Coupons
+## <font color="green">Coupons</font>
 
     GET /coupon
 
-## Local Content
-Local content can be retrieved by prepending 'local' to any of the calls described above. In addition, the locale in the form of a zip code must be appended to the call. For example, to retrieve local deals for Huntsville AL, the following call would be made
+## <font color="green">Local Content</font>
+Local content can be retrieved by prepending 'local' to either of the calls described above. In addition, the locale in the form of a zip code must be appended to the call.
 
-    GET /local/deals/35806
+    GET /local/<deal or coupon>/<zip code>
 
 # Other Stuffs
 
 ## Stores
 
-### Stores for Today's Deals
+### <font color="green">Stores for Today's Deals</font>
 Retrieve a list of stores corresponding to today's deals.
 
     GET /store
 
-### Stores for Current Deals
+### <font color="green">Stores for Current Deals</font>
 Retrieve a list of stores corresponding to deals which dealnews considers current.
 
     GET /store/current
 
-### All Stores
+### <font color="green">All Stores</font>
 Retrieve all the stores available.
 
     GET /store/all
@@ -119,24 +119,24 @@ Retrieve all the stores available.
 #### Optional Parameters
 * lct - only retrieve stores that have been added since the time specified
 
-### Store Details
+### <font color="green">Store Details</font>
 Retrieve extended details for a store.
 
     GET /store/<store id>
 
 ## Categories
 
-### Categories for Today's Deals
+### <font color="green">Categories for Today's Deals</font>
 Retrieve a list of categories corresponding to today's deals.
 
     GET /category
 
-### Categories for Current Deals
+### <font color="green">Categories for Current Deals</font>
 Retrieve a list of categories corresponding to deals which dealnews considers current.
 
     GET /category/current
 
-### All Categories
+### <font color="green">All Categories</font>
 Retrieve all categories available.
 
     GET /category/all
