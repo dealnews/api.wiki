@@ -131,6 +131,11 @@ Retrieve all the stores available.
 #### Optional Parameters
 * lct - only retrieve stores that have been added since the time specified
 
+### <font color="green">Black Friday Stores</font>
+Retrieve a list of stores with black friday ads.
+
+    GET /store/blackfriday
+
 ### <font color="green">Store Details</font>
 Retrieve extended details for a store.
 
@@ -155,6 +160,11 @@ Retrieve all categories available.
 
 ### Optional Parameters
 * lct - only retrieve stores that have been added since the time specified
+
+### <font color="green">Black Friday Categories</font>
+Retrieve a list of categories with black friday ads.
+
+    GET /category/blackfriday
 
 ## Features
 
