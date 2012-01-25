@@ -84,7 +84,7 @@ Retrieve a list of black friday deals.
     GET /deal/blackfriday
 
 ### Deal Details
-Retrieve extended details on a deal.
+Retrieve extended details for a deal.
 
     GET /deal/<deal id>
 
