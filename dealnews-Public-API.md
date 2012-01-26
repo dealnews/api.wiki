@@ -34,7 +34,7 @@ or
 # Errors
 TBD
 
-# Primary Content - Deals, Coupons and Black Friday Ads)
+# Primary Content - Deals, Coupons and Black Friday Ads
 
 ## Common Inputs
 * cats - comma-separated list of category ids
@@ -107,8 +107,6 @@ Local deals can be retrieved by prepending 'local' to the deal API call. In addi
     GET /local/deal/<zip code>
 
 ## Coupons
-
-<font color="red">TODO: do we need similar options for coupons like we do for deals? e.g., current etc? Similarly, does 'local' apply for coupons?</font>
 
 ### <font color="green">Coupons</font>
 Retrieve a list of coupons.
@@ -199,17 +197,21 @@ Retrieve a list of categories with black friday ads.
 
     GET /category/blackfriday
 
-## Features
-
-    GET /feature
-
-## Articles
-
-    GET /article
-
 ## Manufacturers
 
     GET /manufacturer
+
+## Features
+
+### <font color="green">Feature Articles</font>
+Retrieve a list of our feature articles
+
+    GET /feature
+
+### <font color="green">Feature Article Details</font>
+Retrieve extended details for a feature article
+
+    GET /feature/<feature id>
 
 ## Sweepstakes
 
