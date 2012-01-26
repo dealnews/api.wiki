@@ -34,17 +34,22 @@ or
 # Errors
 TBD
 
-# Primary Content (Deals and Coupons)
+# Primary Content - Deals, Coupons and Black Friday Ads)
 
 ## Common Inputs
 * cats - comma-separated list of category ids
 * stores - comma-separated list of store ids
+* mfgs - comma-separated list of manufacturer ids
 * keywords - comma-separated list of keywords
 * sort - one of 'time', 'hottness' or 'expiration'
 * start - used for pagination; retrieve data starting at the provided index
 * limit - used for pagination; retrieve only the specified number of results
 
 ## Deals
+
+### Deal Specific Inputs
+
+* price
 
 ### <font color="green">Today's Deals</font>
 Retrieve a list of today's deals.
@@ -74,16 +79,22 @@ Retrieve a list of deals which dealnews considers current.
 
     GET /deal/current
 
-This request requires specification of one or more of the following options
+This request requires specification of at least one of the following options
 
-* cats - a comma-separated list of category ids
-* stores - a comma-separated list of store ids
-* keywords - a comma-separated list of keywords
+* cats
+* stores
+* mfgs
+* keywords
 
-### <font color="green">Black Friday Deals</font>
-Retrieve a list of black friday deals.
+### <font color="green">Editor's Choice Deals</font>
+Retrieve a list of the editor's choice deals.
 
-    GET /deal/blackfriday
+    GET /deal/choice
+
+### <font color="green">Exclusive Deals</font>
+Retrieve a list of deals which dealnews considers exclusive.
+
+    GET /deal/exclusive
 
 ### <font color="green">Deal Details</font>
 Retrieve extended details for a deal.
@@ -97,7 +108,7 @@ Local deals can be retrieved by prepending 'local' to the deal API call. In addi
 
 ## Coupons
 
-<font color="red">TODO: do we need similar options for coupons like we do for deals? e.g., current, blackfriday, etc? Similarly, does 'local' apply for coupons?</font>
+<font color="red">TODO: do we need similar options for coupons like we do for deals? e.g., current etc? Similarly, does 'local' apply for coupons?</font>
 
 ### <font color="green">Coupons</font>
 Retrieve a list of coupons.
@@ -108,6 +119,28 @@ Retrieve a list of coupons.
 Retrieve extended details for a coupon.
 
     GET /coupon/<coupon id>
+
+## Black Friday Ads
+
+### Black Friday Ad Inputs
+
+* price
+* year
+
+### <font color="green">Black Friday Ads</font>
+Retrieve a list of black friday ads.
+
+    GET /blackfriday
+
+### <font color="green">Editor's Choice Black Friday Ads</font>
+Retrieve a list of the editor's choice black friday ads.
+
+    GET /blackfriday/choice
+
+### <font color="green">Black Friday Ad Details</font>
+Retrieve extended details on a black friday ad.
+
+    GET /blackfriday/<ad id>
 
 # Other Stuffs
 
