@@ -44,6 +44,7 @@ TBD
 * sort - one of 'time', 'hottness' or 'expiration'
 * start - used for pagination; retrieve data starting at the provided index
 * limit - used for pagination; retrieve only the specified number of results
+* refcode_extension - this value will be appended to your refcode in the provided deal or coupon links
 
 ## Deals
 
@@ -72,6 +73,7 @@ Retrieve a list of today's deals.
     {
         "headline":"Here is some headline text",
         "url":"dealnews.com/url/to/the/deal"
+        ...
     }
 
 ### <font color="green">Current Deals</font>
