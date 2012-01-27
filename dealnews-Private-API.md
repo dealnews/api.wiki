@@ -75,11 +75,11 @@ Retrieves details for a specific alert.
 ## <font color="green">Update Alert</font>
 Update alert information. POST data must include key-value pairs of the data to be updated. Valid keys are:
 
-* store
-* keywords
-* category
-* email
-* mobile <font color="red">Should we allow for device-specific alerts?</font>
+* store - the store id to which the alert is associated
+* keywords - keywords for the alert
+* category - the category id to which the alert is associated
+* email - boolean value indicating the alert is sent to email address on file
+* mobile - boolean value indicating the alert is sent to the mobile devices on file <font color="red">Should we allow for device-specific alerts? Methinks yes but this requires some changes to code & db.</font>
 
 [Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
 
@@ -89,3 +89,9 @@ Update alert information. POST data must include key-value pairs of the data to 
 Create a new alert. POST data must include key-value paris of the new alert data. Valid keys are same as for "Update Alert" above.
 
     POST /user/<user id>/alert
+
+## <font color="green">Delete alert</font>
+Delete an alert. When the POST data is empty, this alert will be deleted.
+
+    POST /user/<user id>/alert/<alert id>
+
