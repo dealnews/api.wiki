@@ -182,10 +182,11 @@ Retrieve a list of current sweepstakes
 
 # Other Stuffs (i.e., metadata)
 
-## Stores
+## Common Inputs
 
-### Parameters
-* lct - only retrieve stores that have been added since the time specified
+* lct - When retrieving lists, only retrieve data that have been added since the time specified.
+
+## Stores
 
 ### <font color="green">Stores for Today's Deals</font>
 Retrieve a list of stores corresponding to today's deals.
@@ -214,9 +215,6 @@ Retrieve extended details for a store.
 
 ## Categories
 
-### Parameters
-* lct - only retrieve categories that have been added since the time specified
-
 ### <font color="green">Categories for Today's Deals</font>
 Retrieve a list of categories corresponding to today's deals.
 
@@ -232,9 +230,6 @@ Retrieve all categories available.
 
     GET /category/all
 
-### Optional Parameters
-* lct - only retrieve stores that have been added since the time specified
-
 ### <font color="green">Black Friday Categories</font>
 Retrieve a list of categories with black friday ads.
 
@@ -242,4 +237,22 @@ Retrieve a list of categories with black friday ads.
 
 ## Manufacturers
 
+### <font color="green">Manufacturers</font>
+Retrieve a list of manufacturers corresponding to today's deals
+
     GET /manufacturer
+
+### <font color="green">Manufacturers for Current Deals</font>
+Retrieve a list of manufacturers corresponding to deals which dealnews considers current.
+
+    GET /manufacturer/current
+
+### <font color="green">All Manufacturers</font>
+Retrieve all manufacturers available.
+
+    GET /manufacturer
+
+### <font color="green">Black Friday Manufacturers</font>
+Retrieve a list of manufacturers with black friday ads.
+
+    GET /manufacturer/blackfriday
