@@ -161,9 +161,31 @@ Retrieve extended details on a black friday ad.
 
     GET /blackfriday/<ad id>
 
-# Other Stuffs
+## Features
+
+### <font color="green">Feature Articles</font>
+Retrieve a list of our feature articles
+
+    GET /feature
+
+### <font color="green">Feature Article Details</font>
+Retrieve extended details for a feature article
+
+    GET /feature/<feature id>
+
+## Sweepstakes <font color="red">really?</font>
+
+### <font color="green">Sweepstakes</font>
+Retrieve a list of current sweepstakes
+
+    GET /sweepstake
+
+# Other Stuffs (i.e., metadata)
 
 ## Stores
+
+### Parameters
+* lct - only retrieve stores that have been added since the time specified
 
 ### <font color="green">Stores for Today's Deals</font>
 Retrieve a list of stores corresponding to today's deals.
@@ -180,9 +202,6 @@ Retrieve all the stores available.
 
     GET /store/all
 
-#### Optional Parameters
-* lct - only retrieve stores that have been added since the time specified
-
 ### <font color="green">Black Friday Stores</font>
 Retrieve a list of stores with black friday ads.
 
@@ -194,6 +213,9 @@ Retrieve extended details for a store.
     GET /store/<store id>
 
 ## Categories
+
+### Parameters
+* lct - only retrieve categories that have been added since the time specified
 
 ### <font color="green">Categories for Today's Deals</font>
 Retrieve a list of categories corresponding to today's deals.
@@ -221,19 +243,3 @@ Retrieve a list of categories with black friday ads.
 ## Manufacturers
 
     GET /manufacturer
-
-## Features
-
-### <font color="green">Feature Articles</font>
-Retrieve a list of our feature articles
-
-    GET /feature
-
-### <font color="green">Feature Article Details</font>
-Retrieve extended details for a feature article
-
-    GET /feature/<feature id>
-
-## Sweepstakes
-
-    GET /sweepstake
