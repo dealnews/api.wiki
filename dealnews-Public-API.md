@@ -1,25 +1,15 @@
 # Public API Endpoint
 The base endpoint for all methods is
 
-    https://ask.dealnews.com
-
-Note that *all* API requests *must* use HTTPS.
+    http://ask.dealnews.com
 
 # Request Headers
 
 ## HTTP Verbs
 The dealnews API uses a REST_ish_ style interface. The only HTTP verbs supported are GET and POST. **PUT and DELETE are not supported**.
 
-## Authentication
-This is based on the [Amazon S3 Authentication](http://docs.amazonwebservices.com/AmazonS3/latest/dev/S3_Authentication2.html) model.
-
-An API key and message signature are required for access to the dealnews API. The API key is provided by dealnews and the message signature is a HMAC (Hash Message Authentication Code) generated from the request string and your private key (also provided by dealnews). [Here are instructions](http://github.com/dealnews/api/wiki/HMAC-Generation) on how to generate request signatures using your private key.
-
-    GET /some/path
-    Authentication: DN your-key-here:message-signature-here
-
 ## Return Data Formatting
-The desired format of the API output data is specified by providing the Content-Accept header. If this header is not specified, the format will default to application/json. Acceptable formats are JSON, HTML and XML as shown below:
+The desired format of the API output data is specified by providing the Content-Accept header. Acceptable formats are JSON, HTML and XML. If this header is not specified, the format will default to application/json. Valid headers:
 
     Content-Accept: application/json
 
