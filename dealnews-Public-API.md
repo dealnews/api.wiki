@@ -9,7 +9,7 @@ The base endpoint for all methods is
 The dealnews API uses a REST_ish_ style interface. The only HTTP verbs supported are GET and POST. **PUT and DELETE are not supported**.
 
 ## Return Data Formatting
-The desired format of the API output data is specified by providing the Content-Accept header. Acceptable formats are JSON, HTML and XML. If this header is not specified, the format will default to application/json. Valid headers:
+The desired format of the API output data is specified by providing the Content-Accept header. Acceptable formats are JSON, HTML and XML. If this header is not specified, the format will default to JSON. Valid headers:
 
     Content-Accept: application/json
 
