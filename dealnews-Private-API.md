@@ -15,8 +15,11 @@ This is based on the [Amazon S3 Authentication](http://docs.amazonwebservices.co
 
 An API key and message signature are required for access to the dealnews API. The API key is provided by dealnews and the message signature is a HMAC (Hash Message Authentication Code) generated from the request string and your private key (also provided by dealnews). [Here are instructions](http://github.com/dealnews/api/wiki/HMAC-Generation) on how to generate request signatures using your private key.
 
+The HMAC signature generation requires a timestamp. This timestamp must also be present in the request header and should be a full UTC timestamp, e.g. Wed Feb 29 2012 11:56:35 GMT-0600 (CST).
+
     GET /some/path
-    Authentication: DN your-key-here:message-signature-here
+    Authentication: DN api-key:message-signature-hash
+    x-dn-date: utc-timestamp
 
 # Errors
 TBD
@@ -24,30 +27,34 @@ TBD
 # Automated API Key Creation
 
 ## <font color="green">API Key Generation</font>
-Mobile devices must register with dealnews in order to access the API. The different mobile apps (IOS black friday, IOS dealnews, android black friday and android dealnews) each include a codebase-specific, generic API key (and shared secret key) which allows API calls to request a device-specific api key and the corresponding shared secret key. 
+Mobile devices and toolbar installations must register with dealnews to receive an API key which will allow access the API. The different toolbars (Chrome, Firefox and IE) and mobile apps (IOS Black Friday, IOS dealnews, Android Black Friday and Android dealnews) each include a codebase-specific, generic API key (and shared secret key) which allows API calls to request a device-specific api key and the corresponding shared secret key. 
 
-    POST /register/<generic key>
+    POST /register
+    Authentication: DN generic-api-key:message-signature-hash
+    x-dn-date: utc-timestamp
 
-<font color="red">TODO: how can we prevent abuse? Traffic can be observed to capture the API key and shared secret key. This can then be used to forge requests. Resulting links' REFCODEs can then be altered.</font>
-<font color="green">Do we care?</font>
+No POST data is required in this request.
 
-### Register Without Push Notifications
-This use-case is used when the user decides not to receive push notifications. No POST information is supplied.
+<font color="red">TODO: Is this failsafe?</font>
 
-### Register With Push Notifications / No Account
-This use-case is used when the user decides to receive push notifications. POST information must include the device ID.
-
-<font color="red">Can we ditch this? TODO: pros & cons</font>
-
-### Register With Push Notifications / With Account
-This use-case is used when the user decides to receive push notifications and tie the device to a 'real' dealnews account. POST information must include the device ID as well as the username and password of the account to which the device will be associated.
-
-## <font color="green">Un-register Device</font>
+## <font color="green">Un-register API Key</font>
 On application uninstall, the device will un-register its device-specific key.
 
-    POST /unregister/<device-specific key>
+    POST /unregister
+    Authentication: DN api-key:message-signature-hash
+    x-dn-date: utc-timestamp
 
-# User
+No POST data is required in this request.
+
+# Login
+The private API allows a user to log in to their account and modify user settings. On successful login, the API key is associated with the user account either indefinitely (if 'indefinite=true' is passed in the POST data) or for a limited amount of time (10 minutes). Subsequent calls to the API reset the 10 minute counter.
+
+    POST /login
+    Authentication: DN api-key:message-signature-hash
+    x-dn-date: utc-timestamp
+    Content-type: application/x-www-form-urlencoded
+
+    email=some%40email.com;password=password;indefinite=true
 
 ## <font color="green">Account Information</font>
 Retrieve account information. Also retrieves newsletters and alerts.
