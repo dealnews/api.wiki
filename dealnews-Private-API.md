@@ -6,7 +6,17 @@ The base endpoint for all methods is
 Note that *all* API requests *must* use HTTPS.
 
 # Request Headers
-See [Public API Endpoint](https://github.com/dealnews/api/wiki/dealnews-Content-API) for details.
+
+## HTTP Verbs
+The dealnews API uses a REST_ish_ style interface. The only HTTP verbs supported are GET and POST. **PUT and DELETE are not supported**.
+
+## Authentication
+This is based on the [Amazon S3 Authentication](http://docs.amazonwebservices.com/AmazonS3/latest/dev/S3_Authentication2.html) model.
+
+An API key and message signature are required for access to the dealnews API. The API key is provided by dealnews and the message signature is a HMAC (Hash Message Authentication Code) generated from the request string and your private key (also provided by dealnews). [Here are instructions](http://github.com/dealnews/api/wiki/HMAC-Generation) on how to generate request signatures using your private key.
+
+    GET /some/path
+    Authentication: DN your-key-here:message-signature-here
 
 # Errors
 See [Public API Endpoint](https://github.com/dealnews/api/wiki/dealnews-Content-API) for details.
@@ -94,4 +104,3 @@ Create a new alert. POST data must include key-value paris of the new alert data
 Delete an alert. When the POST data is empty, this alert will be deleted.
 
     POST /user/<user id>/alert/<alert id>
-
