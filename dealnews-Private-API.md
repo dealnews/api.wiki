@@ -19,7 +19,7 @@ An API key and message signature are required for access to the dealnews API. Th
     Authentication: DN your-key-here:message-signature-here
 
 # Errors
-See [Public API Endpoint](https://github.com/dealnews/api/wiki/dealnews-Content-API) for details.
+TBD
 
 # Automated API Key Creation
 
