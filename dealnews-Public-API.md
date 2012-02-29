@@ -8,6 +8,12 @@ The base endpoint for all methods is
 ## HTTP Verbs
 The dealnews API uses a REST_ish_ style interface. The only HTTP verbs supported are GET and POST. **PUT and DELETE are not supported**.
 
+## Authentication
+An API key is required for access to the dealnews API. This API key is provided by dealnews and replaces the REFCODE that was previously required in the query string in earlier API versions.
+
+    GET /some/path
+    Authentication: DN your-key-here
+
 ## Return Data Formatting
 The desired format of the API output data is specified by providing the Content-Accept header. Acceptable formats are JSON, HTML and XML. If this header is not specified, the format will default to JSON. Valid headers:
 
