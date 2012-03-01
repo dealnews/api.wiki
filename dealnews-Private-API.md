@@ -15,7 +15,7 @@ The private API authentication is based on the [Amazon S3 Authentication](http:/
 
 An API key and message signature generated from a secret key are required for access to the dealnews API. The API and secret keys are provided by dealnews. The message signature is a HMAC (Hash Message Authentication Code) generated from the request string and the secret key. [Here are instructions](http://github.com/dealnews/api/wiki/HMAC-Generation) on how to generate request signatures for API calls using the secret key.
 
-The HMAC signature generation requires a timestamp. This timestamp must also be present in the request header and should be a full UTC timestamp, e.g. Wed Feb 29 2012 11:56:35 GMT-0600 (CST).
+The HMAC signature generation requires a timestamp. This timestamp must also be present in the request header as x-dn-date and should consist of a full UTC timestamp, e.g. Wed Feb 29 2012 11:56:35 GMT-0600 (CST).
 
     GET /some/path
     Authentication: DN api-key:message-signature-hash
