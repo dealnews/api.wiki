@@ -3,7 +3,7 @@ The base endpoint for all methods is
 
     https://ask.dealnews.com
 
-Note that *all* API requests *must* use HTTPS.
+Note that *all* private API requests *must* use HTTPS.
 
 # Request Headers
 
