@@ -58,7 +58,7 @@ Retrieve a list of today's deals.
 *Sample Call*
 
     GET /deal
-    Authentication: DN your-key-here:message-signature-here
+    Authentication: DN api-key
     Content-Accept: application/json
 
 *Sample Response Header*
