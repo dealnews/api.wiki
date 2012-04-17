@@ -55,14 +55,10 @@ Attempt to authenticate the user with an email address and password. This reques
 * email - email address of account holder
 * password - account password
 
-Furthermore, if the user decides to remain logged in to the API indefinitely, the following parameter can be provided in the POST data:
-
-* indefinite=true
-
     POST /login
     Content-type: application/x-www-form-urlencoded
 
-    email=some%40email.com;password=password;indefinite=true
+    email=some%40email.com;password=password
 
 ## <font color="green">Account Information</font>
 Retrieve account information. Also retrieves newsletters and alerts.
