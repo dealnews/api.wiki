@@ -136,7 +136,6 @@ Retrieve extended details for a coupon.
 
 ### Black Friday Ad Inputs
 
-* price_range - Same functionality as for deals.
 * price_min - Same functionality as for deals.
 * price_max - Same functionality as for deals.
 * year - The year for which to retrieve black friday ads. <font color="red">This is for the app's use only(?)</font>
