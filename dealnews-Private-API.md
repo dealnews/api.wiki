@@ -55,6 +55,8 @@ Attempt to authenticate the user with an email address and password. This reques
 * email - email address of account holder
 * password - account password
 
+wtf
+
     POST /login
     Content-type: application/x-www-form-urlencoded
 
