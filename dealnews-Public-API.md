@@ -245,7 +245,7 @@ Retrieve a list of manufacturers corresponding to deals which dealnews considers
 ### <font color="green">All Manufacturers</font>
 Retrieve all manufacturers available.
 
-    GET /manufacturer
+    GET /manufacturer/all
 
 ### <font color="green">Black Friday Manufacturers</font>
 Retrieve a list of manufacturers with black friday ads.
