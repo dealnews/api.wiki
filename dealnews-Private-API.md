@@ -100,7 +100,7 @@ Update account information. POST data should include key-value pairs of the data
 * state - state
 * postal - postal code
 * email_format - one of HTML or TEXT
-* newsletter_subscriptions - comma delimited list of zero or more of the following: dn_select, dn_daily, dn_blackfriday, dm_select
+* newsletter_subscriptions - comma delimited list of zero or more of the following: dn_select, dn_daily, dn_blackfriday, dm_select <font color="red">TODO: how to make this list dynamic?</font>
 
 If the post data is empty except for the password, the account will be removed from the system.
 
