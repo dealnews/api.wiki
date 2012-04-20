@@ -82,7 +82,7 @@ Disassociate the device from the user account.
     x-dn-date: utc-timestamp
 
 ## <font color="green">Account Information</font>
-Retrieve account information. Also retrieves newsletters and alerts.
+Retrieve account information. Also retrieves newsletter settings and summary list of alerts.
 
     GET /user/<user id>
     Authentication: DN api-key:message-signature-hash
