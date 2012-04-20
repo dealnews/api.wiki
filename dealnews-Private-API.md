@@ -143,13 +143,19 @@ Update alert information. POST data must include key-value pairs of the data to 
     POST /user/alert/<alert id>
     Authentication: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
+    Content-type: application/x-www-form-urlencoded
+
+    store=1234;keywords=receiver,audio
 
 ## <font color="green">Create Alert</font>
-Create a new alert. POST data must include key-value paris of the new alert data. Valid keys are same as for "Update Alert" above.
+Create a new alert. POST data must include key-value paris of the new alert data. Valid keys are same as for "Update Alert" above. At a minimum, either the keywords or store parameter must be specified.
 
     POST /user/alert
     Authentication: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
+    Content-type: application/x-www-form-urlencoded
+
+    keywords=receiver,audio
 
 ## <font color="green">Delete alert</font>
 Delete an alert. When the POST data is empty, this alert will be deleted.
@@ -157,3 +163,16 @@ Delete an alert. When the POST data is empty, this alert will be deleted.
     POST /user/alert/<alert id>
     Authentication: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
+    Content-type: application/x-www-form-urlencoded
+
+## <font color="green">Set Notify</font>
+Configure a device to receive alerts. This registers a device with dealnews' alert system. The POST data must include the 'aid' key with the devices unique application id as the value:
+
+    POST /notify
+    Authentication: DN api-key:message-signature-hash
+    x-dn-date: utc-timestamp
+    Content-type: application/x-www-form-urlencoded
+
+    aid=<unique application id>
+
+
