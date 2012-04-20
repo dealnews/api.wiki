@@ -58,8 +58,17 @@ Attempt to authenticate the user with an email address and password. This reques
 
     email=some%40email.com;password=password
 
-## <font color="green">Create Account</font>
-Create a new user account. POST data must include the following key-value pairs:
+## <font color="green">Logout</font>
+Disassociate the device from the user account.
+
+    GET /logout
+    Authentication: DN api-key:message-signature-hash
+    x-dn-date: utc-timestamp
+
+## <font color="green">Create / Edit / Delete Account</font>
+Create or edit a user account.
+
+### When creating an account, the POST data must include the following key-value pairs:
 
 * name - the name of the account holder
 * email - email address of account holder
@@ -74,22 +83,7 @@ Create a new user account. POST data must include the following key-value pairs:
 
     name=your%20name;email=some%40email.com;password=password
 
-## <font color="green">Logout</font>
-Disassociate the device from the user account.
-
-    GET /logout
-    Authentication: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
-
-## <font color="green">Account Information</font>
-Retrieve account information. Also retrieves newsletter settings and summary list of alerts.
-
-    GET /user/<user id>
-    Authentication: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
-
-## <font color="green">Update Account Information</font>
-Update account information. POST data should include key-value pairs of the data to be updated. The password is required. Valid keys are:
+### When editing an account, the POST data must include the password and can include any of the following key-value pairs:
 
 * password - the password assigned to the account.
 * name - full name of the account holder
@@ -102,19 +96,35 @@ Update account information. POST data should include key-value pairs of the data
 * email_format - one of HTML or TEXT
 * newsletter_subscriptions - comma delimited list of zero or more of the following: dn_select, dn_daily, dn_blackfriday, dm_select <font color="red">TODO: how to make this list dynamic?</font>
 
-If the post data is empty except for the password, the account will be removed from the system.
+[Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
 
-    POST /user/<user id>
+    POST /user
     Authentication: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
     password=password;...
 
+### When deleting an account, the POST data must include the password and nothing else
+
+    POST /user
+    Authentication: DN api-key:message-signature-hash
+    x-dn-date: utc-timestamp
+    Content-type: application/x-www-form-urlencoded
+
+    password=password
+
+## <font color="green">Account Information</font>
+Retrieve account information. Also retrieves newsletter settings and summary list of alerts.
+
+    GET /user
+    Authentication: DN api-key:message-signature-hash
+    x-dn-date: utc-timestamp
+
 ## <font color="green">Detailed List of Alerts</font>
 Retrieve a detailed list of the account's alerts
 
-    GET /user/<user id>/alert
+    GET /user/alert
     Authentication: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
@@ -130,20 +140,20 @@ Update alert information. POST data must include key-value pairs of the data to 
 
 [Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
 
-    POST /user/<user id>/alert/<alert id>
+    POST /user/alert/<alert id>
     Authentication: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
 ## <font color="green">Create Alert</font>
 Create a new alert. POST data must include key-value paris of the new alert data. Valid keys are same as for "Update Alert" above.
 
-    POST /user/<user id>/alert
+    POST /user/alert
     Authentication: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
 ## <font color="green">Delete alert</font>
 Delete an alert. When the POST data is empty, this alert will be deleted.
 
-    POST /user/<user id>/alert/<alert id>
+    POST /user/alert/<alert id>
     Authentication: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
