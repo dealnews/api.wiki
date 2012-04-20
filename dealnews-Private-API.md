@@ -111,13 +111,6 @@ If the post data is empty except for the password, the account will be removed f
 
     password=password;...
 
-## Alerts
-Retrieves a list of alerts for the user.
-
-    GET /user/<user id>/alert
-    Authentication: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
-
 ## <font color="green">Update Alert</font>
 Update alert information. POST data must include key-value pairs of the data to be updated. Valid keys are:
 
