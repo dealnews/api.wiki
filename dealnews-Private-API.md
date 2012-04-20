@@ -121,6 +121,13 @@ Retrieve account information. Also retrieves newsletter settings and summary lis
     Authentication: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
+## <font color="green">Alert Details</font>
+Retrieve details for an alert.
+
+    GET /user/alert/<alert id>
+    Authentication: DN api-key:message-signature-hash
+    x-dn-date: utc-timestamp
+
 ## <font color="green">Update Alert</font>
 Update alert information. POST data must include key-value pairs of the data to be updated. Valid keys are:
 
