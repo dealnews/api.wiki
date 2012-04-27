@@ -46,6 +46,7 @@ The private API allows a user to log in to their account and modify user setting
 ## <font color="green">Login</font>
 Attempt to authenticate the user with an email address and password. This request requires the following parameters to be provided in the POST data:
 
+* name - the full name of the account holder
 * email - email address of account holder
 * password - account password
 
