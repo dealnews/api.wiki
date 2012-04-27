@@ -46,7 +46,6 @@ The private API allows a user to log in to their account and modify user setting
 ## <font color="green">Login</font>
 Attempt to authenticate the user with an email address and password. This request requires the following parameters to be provided in the POST data:
 
-* name - the full name of the account holder
 * email - email address of account holder
 * password - account password
 
@@ -57,7 +56,7 @@ Attempt to authenticate the user with an email address and password. This reques
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
-    email=some%40email.com;password=password
+    email=some%40email.com&password=password
 
 ## <font color="green">Logout</font>
 Disassociate the device from the user account.
@@ -71,7 +70,7 @@ Create or edit a user account.
 
 ### When creating an account, the POST data must include the following key-value pairs:
 
-* name - the name of the account holder
+* name - the full name of the account holder
 * email - email address of account holder
 * password - the password to assign to the account
 
@@ -82,12 +81,13 @@ Create or edit a user account.
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
-    name=your%20name;email=some%40email.com;password=password
+    name=your%20name&email=some%40email.com&password=password
 
 ### When editing an account, the POST data must include the password and can include any of the following key-value pairs:
 
 * password - the password assigned to the account.
-* name - full name of the account holder
+* firstname - first name of the account holder
+* lastname - last name of the account holder
 * email - email address of account holder
 * address1 - street address
 * address2 - secondary street information
@@ -104,16 +104,13 @@ Create or edit a user account.
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
-    password=password;...
+    password=password&...
 
-### When deleting an account, the POST data must include the password and nothing else
+### When deleting an account, the POST data must be empty
 
     POST /user
     Authentication: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
-    Content-type: application/x-www-form-urlencoded
-
-    password=password
 
 ## <font color="green">Account Information</font>
 Retrieve account information. Also retrieves newsletter settings and summary list of alerts.
@@ -146,7 +143,7 @@ Update alert information. POST data must include key-value pairs of the data to 
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
-    store=1234;keywords=receiver,audio
+    store=1234&keywords=receiver,audio&...
 
 ## <font color="green">Create Alert</font>
 Create a new alert. POST data must include key-value paris of the new alert data. Valid keys are same as for "Update Alert" above. At a minimum, either the keywords or store parameter must be specified.
@@ -156,7 +153,7 @@ Create a new alert. POST data must include key-value paris of the new alert data
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
-    keywords=receiver,audio
+    keywords=receiver,audio&...
 
 ## <font color="green">Delete alert</font>
 Delete an alert. When the POST data is empty, this alert will be deleted.
@@ -164,7 +161,6 @@ Delete an alert. When the POST data is empty, this alert will be deleted.
     POST /user/alert/<alert id>
     Authentication: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
-    Content-type: application/x-www-form-urlencoded
 
 ## <font color="green">Set Notify</font>
 Configure a device to receive alerts. This registers a device with dealnews' alert system. The POST data must include the 'aid' key with the devices unique application id as the value:
