@@ -1,9 +1,11 @@
 # <font color="#000055">Public API Endpoint</font>
-The base endpoint for all methods is
+The dealnews API is a REST_ish_ style web service. See [this article](http://en.wikipedia.org/wiki/REST) for a complete writeup on REST. A key aspect of a REST web service is the concept of resources with uniquely defined URIs. The dealnews API includes several such resources and all are available from the base endpoint:
 
     https://api.dealnews.com
 
-The dealnews API is a REST_ish_ style interface. See [this article](http://en.wikipedia.org/wiki/REST) for a complete writeup on REST. An important aspect of a REST style API is the concept of resources with uniquely defined URIs. The dealnews API includes several resources that can be consumed including primary content such as deals (https://api.dealnews.com/deals) and coupons (https://api.dealnews.com/coupons) as well as ancillary content for stores (https://api.dealnews.com/stores), categories (https://api.dealnews.com/categories) and brands (https://api.dealnews.com/brands). (From this point on, all references to URIs are assumed to be referenced from the base endpoint.) Below these top-level resources may be sub-resources allowing for different results to be returned. For example, /deals/choice will provide only the Editor's Choice deals from the list returned by /deals call.
+In this document, all resource paths are assumed to be referenced from the base endpoint.
+
+There are two distinct types of resources that are available in the API. First there is _Principal_ content such as deals (located at /deals), coupons (/coupons) and feature articles (/features). Second there is _Ancillary_ content that consists of stores, categories and brands. Below the top-level resources may be sub-resources allowing for related, but distinct results to be returned. For example, one can retrieve the list of stores corresponding to the results from a /deals call by simply calling /deals/stores.
 
 # <font color="#000055">Request Headers</font>
 
@@ -11,12 +13,12 @@ The dealnews API is a REST_ish_ style interface. See [this article](http://en.wi
 The only HTTP verb supported is GET. **POST, PUT and DELETE are not supported**.
 
 ## Authentication
-An API key is **required** for access to the dealnews API. This API key is provided by dealnews and replaces the REFCODE that was previously required in the query string in earlier API versions. The API key must be provided in the _Authentication_ header as shown in the example below:
+An API key is **required** for access to the dealnews API. This API key is provided by dealnews and must be present in the Authentication header as shown in the example below:
 
     Authentication: DN your-api-key-here
 
 ## Return Data Formatting
-The desired format of the API output data is specified by providing the Content-Accept header. Acceptable formats are JSON and XML. If this header is not specified, the format will default to JSON. Valid headers are:
+The desired format of the returned API results is specified by providing a Content-Accept header. If this header is not specified, the results will be returned as JSON. Acceptable formats are JSON and XML, thus valid headers are:
 
     Content-Accept: application/json
 
@@ -24,15 +26,25 @@ or
 
     Content-Accept: text/xml
 
-# <font color="#000055">A Note About REFCODEs</font>
-Previous versions of the dealnews API required a reference code (REFCODE) to be supplied on the query string of every API call. The new API's API key replaces the REFCODE so that it is no longer required to be provided in API calls. However, some consumers preferred to "customize" their REFCODE by appending a hyphen and a custom alphanumeric string to their REFCODE. This allows one to uniquely identify the dealnews API calls from different regions of a website.
+# <font color="#000055">REFCODEs</font>
+Along with your API key, dealnews will also provide to you a unique referral code which we refer to as a REFCODE. This REFCODE is included in result URLs which allow you to receive credit for clicks.
 
-Although the REFCODE parameter is not required, the capability to provide custom REFCODE remains. As a dealnews partner, you will receive a REFCODE and can provide custom REFCODEs on any API call. Simply provide your custom REFCODE in the refcode parameter on the query string and those results will be tagged with your custom REFCODE.
+Previous versions of the dealnews API required your REFCODE to be present on the query string of every API call. The new API's API key negates this requirement so your REFCODE is no longer necessary to be provided in API calls.
 
-Please note that the base REFCODE (the code before the hyphen) must match exactly the REFCODE that was provided to you. If it does not an error will be thrown. Also, everything preceding the hyphen must only be an alpha-numeric character (a-z, A-Z, 0-9).
+dealnews allows for customization of your referral code by appending a hyphen and an alphanumeric string to your REFCODE and the fully customized REFCODE will be provided in the result URLs. For example a REFCODE of 'myrefcode' can be customized as 'myrefcode-01' or 'myrefcode-sidebar'. One application of REFCODE customization is for a revenue performance comparison of dealnews content provided in different regions of a website. Another application is for tracking results from different categories or stores. All dealnews API calls accept a "refcode" parameter in the query string and custom REFCODEs should be the value of that parameter. Please note that the base of the customized REFCODE must match exactly the one dealnews provided to you. Furthermore, the customization must follow a single hyphen and can only consist of alpha-numeric characters (a-z, A-Z and 0-9).
 
 # <font color="#000055">Errors</font>
-All responses will provide an indication on the success or failure of the API call.
+All responses will provide an indication on the success or failure of the API call. If the API call is successful, a JSON status => success key-value pair or an XML status node with a value=success attribute will be provided alongside the actual results. If the API call was unsuccessful, additional information will be provided explaining the error. For example if you fail to provide an authentication header with your API key, the following error will be thrown:
+
+    {
+        status: "fatal_error",
+        code: 4,
+        message: "Missing Authentication header."
+    }
+
+or, in XML:
+
+    <status value="fatal_error" code="4" message="Missing Authentication header." />
 
 # <font color="#000055">Common Inputs</font>
 The following inputs can be provided on the query string for any API call
@@ -42,7 +54,7 @@ The following inputs can be provided on the query string for any API call
 * start - An integer which allows for pagination of returned content if the number of items matched exceeds the number of items returned (the limit).
 * sort - A string value which allows sorting of the returned content. The valid sort values depends on the API resource being requested.
 
-# <font color="#000055">Primary Content - Deals, Coupons, Black Friday Ads and the like</font>
+# <font color="#000055">Principal Content - Deals, Coupons, Feature Articles, Podcasts</font>
 
 ## <font color="#000099">Deals</font>
 The structure of the deals resource is as follows:
@@ -62,7 +74,7 @@ Furthermore, you can appended /stores, /categories or /brands to any of the abov
     /deals/local/baltimore/brands
 
 * The default and maximum limit for returned deals is 100
-* The valid search parameters are "hottness" and "date". The default value is "date"
+* The valid sort parameters are _hottness_, _category_ and _time_. The default value is _time_.
 
 ### <font color="#3333AA">Current Deals</font>
 
@@ -89,7 +101,7 @@ Equivalent to /deals/edition/<YYYY-MM-DD> using today's date
 
     GET /deals/search?...
 
-#### Inputs
+#### Search Inputs
 * expired
 * ended
 * masked <font color="red">(really?)</font>
@@ -101,38 +113,161 @@ Equivalent to /deals/edition/<YYYY-MM-DD> using today's date
 * min_price
 * max_price
 
-#### Sub Resources
+### <font color="#3333AA">Deals Sub Resources</font>
 
-##### Stores
-Retrieve a list of all the brands corresponding to retrieved deals
+#### Stores
+Retrieve a list of all the brands corresponding to retrieved deals.
 
     GET /deals/.../stores
 
-##### Categories
-Retrieve a list of all the categories corresponding to retrieved deals
+#### Categories
+Retrieve a list of all the categories corresponding to retrieved deals.
 
     GET /deals/.../categories
 
-##### Brands
-Retrieve a list of all the brands corresponding to retrieved deals
+#### Brands
+Retrieve a list of all the brands corresponding to retrieved deals.
 
     GET /deals/.../brands
 
 ## <font color="#000099">Coupons</font>
+The structure of the coupons resource is as follows:
 
-### Inputs
-* refcode
-* start
-* limit
-* sort
-* stores
+    /coupons
+            /search
+
+You can appended /stores, /categories or /brands to any of the above resources to retrieve the associated ancillary content related to the provided content. For example,
+
+    /coupons/stores
+
+* The default and maximum limit for returned coupons is 100
+* The valid sort parameters are _hottness_, _expiration_ and _time_. The default value is _time_.
+
+### <font color="#3333AA">Current Coupons</font>
+
+    GET /coupons
+
+### <font color="#3333AA">Search For Deals</font>
+
+    GET /coupons/search?...
+
+#### Search Inputs
 * categories
+* stores
 * brands
-* min_publication_date
-* max_publication_date
 
-## features
+### <font color="#3333AA">Coupons Sub Resources</font>
 
-## podcasts
+#### Stores
+Retrieve a list of all the brands corresponding to retrieved coupons.
 
-## black friday
+    GET /coupons/.../stores
+
+#### Categories
+Retrieve a list of all the categories corresponding to retrieved coupons.
+
+    GET /coupons/.../categories
+
+#### Brands
+Retrieve a list of all the brands corresponding to retrieved coupons.
+
+    GET /coupons/.../brands
+
+## <font color="#000099">Features</font>
+The structure of the features resource is as follows:
+
+    /features
+            /search
+
+You can appended /stores, /categories or /brands to any of the above resources to retrieve the associated ancillary content related to the provided content. For example,
+
+    /features/stores
+
+* The default and maximum limit for returned features is 100
+* Features does not support sort.
+
+### <font color="#3333AA">All Features</font>
+
+    GET /features
+
+### <font color="#3333AA">Search For Features</font>
+
+    GET /features/search?...
+
+#### Search Inputs
+* categories
+* stores
+* brands
+
+### <font color="#3333AA">Features Sub Resources</font>
+
+#### Stores
+Retrieve a list of all the brands corresponding to retrieved features.
+
+    GET /features/.../stores
+
+#### Categories
+Retrieve a list of all the categories corresponding to retrieved features.
+
+    GET /features/.../categories
+
+#### Brands
+Retrieve a list of all the brands corresponding to retrieved features.
+
+    GET /features/.../brands
+
+## <font color="#000099">Podcasts</font>
+The structure of the podcasts resource is as follows:
+
+    /podcasts
+
+* The default and maximum limit for returned podcasts is 100
+* Podcasts does not support sort.
+
+## <font color="#000099">Black Friday</font>
+The structure of the black friday resource is as follows:
+
+    /blackfriday
+            /<YYYY>
+            /search
+
+You can appended /stores, /categories or /brands to any of the above resources to retrieve the associated ancillary content related to the provided content. For example,
+
+    /blackfriday/stores
+
+* The default and maximum limit for returned blackfriday ads is 100
+* The valid sort parameters are _hottness_, _category_ and _time_. The default value is _time_.
+
+### <font color="#3333AA">All Black Friday Ads</font>
+
+    GET /blackfriday
+
+### <font color="#3333AA">Black Friday Ads for a Specific Year</font>
+
+    GET /blackfriday/YYYY
+
+### <font color="#3333AA">Search For Black Friday Ads</font>
+
+    GET /blackfriday/search?...
+
+#### Search Inputs
+* categories
+* stores
+* brands
+
+### <font color="#3333AA">Black Friday Ads Sub Resources</font>
+
+#### Stores
+Retrieve a list of all the brands corresponding to retrieved black friday content.
+
+    GET /blackfriday/.../stores
+
+#### Categories
+Retrieve a list of all the categories corresponding to retrieved black friday content.
+
+    GET /blackfriday/.../categories
+
+#### Brands
+Retrieve a list of all the brands corresponding to retrieved black friday content.
+
+    GET /blackfriday/.../brands
