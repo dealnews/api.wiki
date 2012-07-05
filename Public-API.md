@@ -271,3 +271,5 @@ Retrieve a list of all the categories corresponding to retrieved black friday co
 Retrieve a list of all the brands corresponding to retrieved black friday content.
 
     GET /blackfriday/.../brands
+
+# <font color="#000055">Ancillary Content - Categories, Brands, Stores</font>
