@@ -145,7 +145,41 @@ A call to the base endpoint will result in a list of all top-level resources tha
                 description: "Where our readers go for more in-depth price trend information, buying advice, reviews, humor, and more",
                 tag: "features"
             },
-            ...
+            {
+                url: "https://api.dealnews.com/blackfriday",
+                name: "Black Friday",
+                title: "Black Friday Ads",
+                description: "Black Friday Ads",
+                tag: "blackfriday"
+            },
+            {
+                url: "https://api.dealnews.com/podcasts",
+                name: "Podcasts",
+                title: "Weekly Podcasts",
+                description: "List of the dealnews weekly podcasts",
+                tag: "podcasts"
+            },
+            {
+                url: "https://api.dealnews.com/stores",
+                name: "Stores",
+                title: "Store List",
+                description: "Complete list of stores",
+                tag: "stores"
+            },
+            {
+                url: "https://api.dealnews.com/brands",
+                name: "Brands",
+                title: "Brand List",
+                description: "Complete list of brands",
+                tag: "brands"
+            },
+            {
+                url: "https://api.dealnews.com/categories",
+                name: "Categories",
+                title: "Category List",
+                description: "Complete list of categories",
+                tag: "categories"
+            },
         ]
     }
 
