@@ -111,7 +111,8 @@ For example, when a call to deals is made, the result structure looks like the f
         ]
     }
 
-Note that the datasets object i
+Note that the datasets object is an array. Some resources can return more than one dataset.
+
 # <font color="#000055">Base Endpoint Call</font>
 A call to the base endpoint will result in a list of all resources that are available
 
