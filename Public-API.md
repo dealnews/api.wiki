@@ -155,7 +155,6 @@ A call to the base endpoint will result in a list of all resources that are avai
 The structure of the deals resource is as follows:
 
     /deals
-            /choice
             /today
             /edition/<YYYY-MM-DD>
             /choice
