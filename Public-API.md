@@ -221,7 +221,7 @@ All deals are formatted like so:
         hotness: 0,
         category: [
             {
-                category_id: "637",
+                id: 637,
                 name: "Cleaning & Laundry Supplies",
                 primary: true
             }
@@ -404,7 +404,7 @@ All features are formatted like so:
         hotness: 0,
         category: [
             {
-                category_id: "634",
+                id: 634,
                 name: "Best Travel Deals",
                 primary: true
             }
