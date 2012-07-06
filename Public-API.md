@@ -179,7 +179,7 @@ A call to the base endpoint will result in a list of all top-level resources tha
                 title: "Category List",
                 description: "Complete list of categories",
                 tag: "categories"
-            },
+            }
         ]
     }
 
