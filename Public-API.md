@@ -70,33 +70,38 @@ For example, when a call to deals is made, the result structure looks like the f
                 resources: [
                     {
                         url: "https://api.dealnews.com/deals",
-                        short_name: "Start",
-                        long_name: "Start of results",
-                        description: "array_start" 
+                        name: "Start",
+                        title: "Start of results",
+                        description: "Results from 1 to 100",
+                        tag: "array_start"
                     },
                     {
                         url: "https://api.dealnews.com/deals?start=201&limit=100",
-                        short_name: "Next",
-                        long_name: "Next set of results",
-                        description: "array_next" 
+                        name: "Next",
+                        title: "Next set of results",
+                        description: "Results from 201 to 300",
+                        tag: "array_next"
                     },
                     {
                         url: "https://api.dealnews.com/deals/stores",
-                        short_name: "Stores",
-                        long_name: "Stores for found articles",
-                        description: "related_stores" 
+                        name: "Stores",
+                        title: "Related Stores",
+                        description: "List of stores for articles found",
+                        tag: "related_stores" 
                     },
                     {
                         url: "https://api.dealnews.com/deals/categories",
-                        short_name: "Categories",
-                        long_name: "Categories for found articles",
-                        description: "related_categories" 
+                        name: "Categories",
+                        title: "Related Categories",
+                        description: "List of categories for articles found",
+                        tag: "related_categories"
                     },
                     {
                         url: "https://api.dealnews.com/deals/brands",
-                        short_name: "Brands",
-                        long_name: "Brands for found articles",
-                        description: "related_brands" 
+                        name: "Brands",
+                        title: "Related Brands",
+                        description: "List of brands for articles found",
+                        tag: "related_brands"
                     }
                 ],
                 articles: [
@@ -114,7 +119,35 @@ For example, when a call to deals is made, the result structure looks like the f
 Note that the datasets object is an array. Some resources can return more than one dataset.
 
 # <font color="#000055">Base Endpoint Call</font>
-A call to the base endpoint will result in a list of all resources that are available
+A call to the base endpoint will result in a list of all resources that are available.
+
+    {
+        status: "success"
+        resources: [
+            {
+                url: "https://api.dealnews.com/deals",
+                name: "Deals",
+                title: "Current Deals",
+                description: "Recent deals that are still active",
+                tag: "deals"
+            },
+            {
+                url: "https://api.dealnews.com/deals/choice",
+                name: "Editor's Choice",
+                title: "Editor's Choice Deals",
+                description: "Editor's Choice deals that are still active",
+                tag: "deals_choice"
+            },
+            {
+                url: "https://api.dealnews.com/deals/today",
+                name: "Today's Deals",
+                title: "Today's Deals",
+                description: "Deals that have been published today",
+                tag: "deals_today"
+            },
+            ...
+        ]
+    }
 
 # <font color="#000055">Principal Content - Deals, Coupons, Feature Articles, Podcasts</font>
 
