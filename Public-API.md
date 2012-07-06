@@ -204,6 +204,64 @@ Furthermore, you can appended /stores, /categories or /brands to any of the abov
 * The default and maximum limit for returned deals is 100
 * The valid sort parameters are _hottness_, _category_ and _time_. The default value is _time_.
 
+All deals are formatted like so:
+
+    {
+        id: 591410,
+        title: "30 Shark EuroPro Space Saving Hangers w/ 4 Stain Guards for $5 + $5 s&h",
+        brief_title: "30 Space Saving Hangers for $5",
+        description_html: "...",
+        description_text: "...",
+        link: "http://dealnews.com/30-Shark-Euro-Pro-Space-Saving-Hangers-w-4-Stain-Guards-for-5-5-s-h/591410.html",
+        buy_now_link: "http://dealnews.com/lw/artclick.html?2,591410,2211146",
+        pub_date: "Fri, 06 Jul 2012 05:15:03 -0400",
+        expires: "Fri, 06 Jul 2012 23:59:00 -0400",
+        section_name: "Home, Garden & Pets Deals",
+        section_sort: "45",
+        hotness: 0,
+        category: [
+            {
+                category_id: "637",
+                name: "Cleaning & Laundry Supplies",
+                primary: true
+            }
+        ],
+        store: [
+            {
+                id: 981,
+                name: "JustDeals",
+                primary: true
+            }
+        ],
+        price: "5.00",
+        price_text: "$5",
+        price_extra: "",
+        images: {
+            small: {
+                url: "http://s4.dlnws.com/images/products/images/1035000/1035886-small",
+                width: "45",
+                height: "48"
+            },
+            medium: {
+                url: "http://s4.dlnws.com/images/products/images/1035000/1035886-medium",
+                width: "71",
+                height: "75"
+            },
+            large: {
+                url: "http://s4.dlnws.com/images/products/images/1035000/1035886-large",
+                width: "118",
+                height: "125"
+            },
+            xlarge: {
+                url: "http://s4.dlnws.com/images/products/images/1035000/1035886-xlarge",
+                width: "235",
+                height: "250"
+            }
+        },
+        mfg_part_no: "",
+        brand: "Shark"
+    }
+
 ### <font color="#3333AA">Current Deals</font>
 
     GET /deals
@@ -217,7 +275,7 @@ Furthermore, you can appended /stores, /categories or /brands to any of the abov
     GET /deals/edition/<YYYY-MM-DD>
 
 ### <font color="#3333AA">Today's Deals</font>
-Equivalent to /deals/edition/<YYYY-MM-DD> using today's date
+Equivalent to /deals/edition/&lt;YYYY-MM-DD&gt; using today's date
 
     GET /deals/today
 
@@ -401,3 +459,23 @@ Retrieve a list of all the brands corresponding to retrieved black friday conten
     GET /blackfriday/.../brands
 
 # <font color="#000055">Ancillary Content - Categories, Brands, Stores</font>
+
+## <font color="#000099">Stores</font>
+The structure of the stores resource is as follows:
+
+    /stores
+            /<store name>
+
+
+## <font color="#000099">Categories</font>
+The structure of the categories resource is as follows:
+
+    /categories
+            /<category name>
+
+
+## <font color="#000099">Brands</font>
+The structure of the brands resource is as follows:
+
+    /brands
+            /<brand name>
