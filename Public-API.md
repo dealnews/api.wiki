@@ -212,8 +212,8 @@ All deals are formatted like so:
         brief_title: "30 Space Saving Hangers for $5",
         description_html: "...",
         description_text: "...",
-        link: "http://dealnews.com/30-Shark-Euro-Pro-Space-Saving-Hangers-w-4-Stain-Guards-for-5-5-s-h/591410.html",
-        buy_now_link: "http://dealnews.com/lw/artclick.html?2,591410,2211146",
+        link: "...",
+        buy_now_link: "...",
         pub_date: "Fri, 06 Jul 2012 05:15:03 -0400",
         expires: "Fri, 06 Jul 2012 23:59:00 -0400",
         section_name: "Home, Garden & Pets Deals",
@@ -329,6 +329,23 @@ You can appended /stores, /categories or /brands to any of the above resources t
 * The default and maximum limit for returned coupons is 100
 * The valid sort parameters are _hottness_, _expiration_ and _time_. The default value is _time_.
 
+All coupons are formatted like so:
+
+    {
+        id: 231462,
+        store_id: 3225,
+        store_name: "Hancock Fabrics",
+        short_store_name: "Hancock Fabrics",
+        code: "SMART10",
+        link: "...",
+        pub_date: "Fri, 06 Jul 2012 05:00:01 -0400",
+        expires: "Sun, 08 Jul 2012 23:59:59 -0400",
+        description_brief: "10% off no min  coupon",
+        description: "10% off at Hancock Fabrics",
+        popularity: "0",
+        notes: "Exclusions apply."
+    }
+
 ### <font color="#3333AA">Current Coupons</font>
 
     GET /coupons
@@ -371,6 +388,79 @@ You can appended /stores, /categories or /brands to any of the above resources t
 
 * The default and maximum limit for returned features is 100
 * Features does not support sort.
+
+All features are formatted like so:
+
+    {
+        id: 591119,
+        title: "Best Travel Deals: 1-Way Domestic Flights from $65, San Fran Hotels from $89",
+        brief_title: "Top Travel: 1-Way Flights from $65",
+        description_html: "...",
+        description_text: "...",
+        link: "http://dealnews.com/features/best-travel-deals/",
+        buy_now_link: "http://dealnews.com/lw/artclick.html?2,591119,2209797",
+        pub_date: "Thu, 05 Jul 2012 11:45:02 -0400",
+        category: [
+            {
+                category_id: "634",
+                name: "Best Travel Deals",
+                primary: true
+            }
+        ],
+        store: [
+            {
+                id: 38659,
+                name: "ShermansTravel",
+                primary: true
+            },
+            {
+                id: 5765,
+                name: "Travelzoo",
+                primary: false
+            },
+            {
+                id: 38750,
+                name: "Travelscream",
+                primary: false
+            },
+            {
+                id: 2813,
+                name: "Frontier Airlines",
+                primary: false
+            },
+            {
+                id: 39522,
+                name: "DealBase",
+                primary: false
+            }
+        ],
+        price: "65.00",
+        price_text: "Best Travel Deals",
+        price_extra: "",
+        images: {
+            small: {
+                url: "http://s3.dlnws.com/images/products/images/987000/987786-small",
+                width: "48",
+                height: "48"
+            },
+            medium: {
+                url: "http://s3.dlnws.com/images/products/images/987000/987786-medium",
+                width: "75",
+                height: "75"
+            },
+            large: {
+                url: "http://s3.dlnws.com/images/products/images/987000/987786-large",
+                width: "125",
+                height: "125"
+            },
+            xlarge: {
+                url: "http://s3.dlnws.com/images/products/images/987000/987786-xlarge",
+                width: "250",
+                height: "250"
+            }
+        },
+        brand: ""
+    }
 
 ### <font color="#3333AA">All Features</font>
 
