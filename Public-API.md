@@ -54,6 +54,67 @@ The following inputs can be provided on the query string for any API call
 * start - An integer which allows for pagination of returned content if the number of items matched exceeds the number of items returned (the limit).
 * sort - A string value which allows sorting of the returned content. The valid sort values depends on the API resource being requested.
 
+# <font color="#000055">Generalized Output Format</font>
+Regardless of the API call made, there is a common organizational structure for the results. When a list of content is returned, it is contained within a dataset. Within the dataset and alongside the content are fields which describe the dataset and possibly a list of related resources.
+
+For example, when a call to deals is made, the result structure looks like the following for JSON:
+
+    {
+        status: "success"
+        datasets: [
+            {
+                dataset_name: "articles",
+                dataset_type: "array",
+                articles_found: 1043,
+                articles_returned: 100,
+                resources: [
+                    {
+                        url: "https://api.dealnews.com/deals",
+                        short_name: "Start",
+                        long_name: "Start of results",
+                        description: "array_start" 
+                    },
+                    {
+                        url: "https://api.dealnews.com/deals?start=201&limit=100",
+                        short_name: "Next",
+                        long_name: "Next set of results",
+                        description: "array_next" 
+                    },
+                    {
+                        url: "https://api.dealnews.com/deals/stores",
+                        short_name: "Stores",
+                        long_name: "Stores for found articles",
+                        description: "related_stores" 
+                    },
+                    {
+                        url: "https://api.dealnews.com/deals/categories",
+                        short_name: "Categories",
+                        long_name: "Categories for found articles",
+                        description: "related_categories" 
+                    },
+                    {
+                        url: "https://api.dealnews.com/deals/brands",
+                        short_name: "Brands",
+                        long_name: "Brands for found articles",
+                        description: "related_brands" 
+                    }
+                ],
+                articles: [
+                    {
+                        id: 591410,
+                        title: "30 Shark EuroPro Space Saving Hangers w/ 4 Stain Guards for $5 + $5 s&h"
+                        ...
+                    },
+                    ...
+                ]
+            }
+        ]
+    }
+
+Note that the datasets object i
+# <font color="#000055">Base Endpoint Call</font>
+A call to the base endpoint will result in a list of all resources that are available
+
 # <font color="#000055">Principal Content - Deals, Coupons, Feature Articles, Podcasts</font>
 
 ## <font color="#000099">Deals</font>
