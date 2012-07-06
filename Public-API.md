@@ -397,9 +397,11 @@ All features are formatted like so:
         brief_title: "Top Travel: 1-Way Flights from $65",
         description_html: "...",
         description_text: "...",
-        link: "http://dealnews.com/features/best-travel-deals/",
-        buy_now_link: "http://dealnews.com/lw/artclick.html?2,591119,2209797",
+        link: "...",
+        buy_now_link: "...",
         pub_date: "Thu, 05 Jul 2012 11:45:02 -0400",
+        expires: "",
+        hotness: 0,
         category: [
             {
                 category_id: "634",
