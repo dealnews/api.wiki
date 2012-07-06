@@ -119,7 +119,7 @@ For example, when a call to deals is made, the result structure looks like the f
 Note that the datasets object is an array. Some resources can return more than one dataset.
 
 # <font color="#000055">Base Endpoint Call</font>
-A call to the base endpoint will result in a list of all resources that are available.
+A call to the base endpoint will result in a list of all top-level resources that are available.
 
     {
         status: "success"
@@ -132,18 +132,18 @@ A call to the base endpoint will result in a list of all resources that are avai
                 tag: "deals"
             },
             {
-                url: "https://api.dealnews.com/deals/choice",
-                name: "Editor's Choice",
-                title: "Editor's Choice Deals",
-                description: "Editor's Choice deals that are still active",
-                tag: "deals_choice"
+                url: "https://api.dealnews.com/coupons",
+                name: "Coupons",
+                title: "Current Coupons",
+                description: "Recent coupons that are still active",
+                tag: "coupons"
             },
             {
-                url: "https://api.dealnews.com/deals/today",
-                name: "Today's Deals",
-                title: "Today's Deals",
-                description: "Deals that have been published today",
-                tag: "deals_today"
+                url: "https://api.dealnews.com/features",
+                name: "Features",
+                title: "Feature Articles",
+                description: "Where our readers go for more in-depth price trend information, buying advice, reviews, humor, and more",
+                tag: "features"
             },
             ...
         ]
