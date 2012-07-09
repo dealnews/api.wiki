@@ -139,6 +139,13 @@ A call to the base endpoint will result in a list of all top-level resources tha
                 tag: "coupons"
             },
             {
+                url: "https://api.dealnews.com/local",
+                name: "Local",
+                title: "Local Deals",
+                description: "Local Deals",
+                tag: "local"
+            },
+            {
                 url: "https://api.dealnews.com/features",
                 name: "Features",
                 title: "Feature Articles",
