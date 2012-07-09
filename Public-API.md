@@ -160,13 +160,6 @@ A call to the base endpoint will result in a list of all top-level resources tha
                 tag: "blackfriday"
             },
             {
-                url: "https://api.dealnews.com/podcasts",
-                name: "Podcasts",
-                title: "Weekly Podcasts",
-                description: "List of the dealnews weekly podcasts",
-                tag: "podcasts"
-            },
-            {
                 url: "https://api.dealnews.com/stores",
                 name: "Stores",
                 title: "Store List",
@@ -199,7 +192,6 @@ The structure of the deals resource is as follows:
             /today
             /edition/<YYYY-MM-DD>
             /choice
-            /local/<locality>
             /search
 
 Furthermore, you can appended /stores, /categories or /brands to any of the above resources to retrieve the associated ancillary content related to the provided content. For example,
@@ -286,10 +278,6 @@ Equivalent to /deals/edition/&lt;YYYY-MM-DD&gt; using today's date
 
     GET /deals/today
 
-### <font color="#3333AA">Local Deals</font>
-
-    GET /deals/local/<locality>
-
 ### <font color="#3333AA">Search For Deals</font>
 
     GET /deals/search?...
@@ -309,7 +297,7 @@ Equivalent to /deals/edition/&lt;YYYY-MM-DD&gt; using today's date
 ### <font color="#3333AA">Deals Sub Resources</font>
 
 #### Stores
-Retrieve a list of all the brands corresponding to retrieved deals.
+Retrieve a list of all the stores corresponding to retrieved deals.
 
     GET /deals/.../stores
 
@@ -369,7 +357,7 @@ All coupons are formatted like so:
 ### <font color="#3333AA">Coupons Sub Resources</font>
 
 #### Stores
-Retrieve a list of all the brands corresponding to retrieved coupons.
+Retrieve a list of all the stores corresponding to retrieved coupons.
 
     GET /coupons/.../stores
 
@@ -382,6 +370,60 @@ Retrieve a list of all the categories corresponding to retrieved coupons.
 Retrieve a list of all the brands corresponding to retrieved coupons.
 
     GET /coupons/.../brands
+
+## <font color="#000099">Local Deals</font>
+The structure of the local deals resource is as follows:
+
+    /local
+            /<locale>
+
+You can appended /stores or /categories to a call to a locality to retrieve the associated ancillary content related to the provided content. For example,
+
+    /local/bay/stores
+
+* The default and maximum limit for returned local deals is 100
+* The valid sort parameters are _hottness_, _expiration_ and _time_. The default value is _time_.
+
+All local deals are formatted like so:
+
+    {
+        id: 133419,
+        store_id: 39618,
+        title: "$120 for $244 in a Tandem Massage",
+        link: "http://dealnews.com/lw/click.html?13,2,133419",
+        sold_out: 0,
+        price: "120.00",
+        value: "120.00",
+        savings: "120.00",
+        start_time: "Mon, 11 Jul 2011 00:00:00 -0400",
+        expires: "Mon, 09 Jul 2012 23:59:59 -0400",
+        store_name: "Diamond Wellness",
+        address: "1841 Lombard St",
+        notes: "...",
+        summary: "...",
+        image_url: "http://s3.amazonaws.com/dealster-prod/photos/5968/Diamond-Wellness.jpg",
+        hotness: 1
+    }
+
+### <font color="#3333AA">List of localities with deals</font>
+
+    GET /local
+
+### <font color="#3333AA">Deals for a locale</font>
+
+    GET /local/<locale>
+
+### <font color="#3333AA">Local Deal Sub Resources</font>
+
+#### Stores
+Retrieve a list of all the stores corresponding to retrieved local deals.
+
+    GET /local/<locale>/stores
+
+#### Categories
+Retrieve a list of all the categories corresponding to retrieved local deals.
+
+    GET /local/<locale>/categories
 
 ## <font color="#000099">Features</font>
 The structure of the features resource is as follows:
