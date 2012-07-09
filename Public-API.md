@@ -317,7 +317,7 @@ The structure of the coupons resource is as follows:
     /coupons
             /search
 
-You can appended /stores, /categories or /brands to any of the above resources to retrieve the associated ancillary content related to the provided content. For example,
+You can appended /stores to either of the above resources to retrieve the associated store content related to the provided content. For example,
 
     /coupons/stores
 
