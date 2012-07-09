@@ -361,16 +361,6 @@ Retrieve a list of all the stores corresponding to retrieved coupons.
 
     GET /coupons/.../stores
 
-#### Categories
-Retrieve a list of all the categories corresponding to retrieved coupons.
-
-    GET /coupons/.../categories
-
-#### Brands
-Retrieve a list of all the brands corresponding to retrieved coupons.
-
-    GET /coupons/.../brands
-
 ## <font color="#000099">Local Deals</font>
 The structure of the local deals resource is as follows:
 
