@@ -183,7 +183,7 @@ A call to the base endpoint will result in a list of all top-level resources tha
         ]
     }
 
-# <font color="#000055">Principal Content - Deals, Coupons, Feature Articles, Podcasts</font>
+# <font color="#000055">Principal Content - Deals, Coupons, Local Deals, Feature Articles, Podcasts</font>
 
 ## <font color="#000099">Deals</font>
 The structure of the deals resource is as follows:
