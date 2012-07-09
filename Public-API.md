@@ -502,6 +502,27 @@ The structure of the podcasts resource is as follows:
 * The default and maximum limit for returned podcasts is 100
 * Podcasts does not support sort.
 
+    {
+        id: 33581,
+        desc: "Crayola Super Art Coloring Kit for $10",
+        tag: "TAG",
+        price: "$10",
+        part: "",
+        img: "...",
+        loc: "BOTH",
+        confirmed: 1,
+        early: 0,
+        rebate: 0,
+        qty: 1,
+        edchoice: 0,
+        sort: 1323187675,
+        url: "...",
+        store: 1791,
+        keywords: "Crayola Super Art Coloring Kit",
+        local_keywords: "Crayola Super Art Coloring Kit",
+        online_keywords: "Crayola Super Art Coloring Kit"
+    }
+
 ## <font color="#000099">Black Friday</font>
 The structure of the black friday resource is as follows:
 
