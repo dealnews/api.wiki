@@ -183,7 +183,7 @@ A call to the base endpoint will result in a list of all top-level resources tha
         ]
     }
 
-# <font color="#000055">Principal Content - Deals, Coupons, Local Deals, Feature Articles, Podcasts</font>
+# <font color="#000055">Principal Content - Deals, Coupons, Local Deals, Feature Articles</font>
 
 ## <font color="#000099">Deals</font>
 The structure of the deals resource is as follows:
@@ -542,35 +542,6 @@ Retrieve a list of all the categories corresponding to retrieved features.
 Retrieve a list of all the brands corresponding to retrieved features.
 
     GET /features/.../brands
-
-## <font color="#000099">Podcasts</font>
-The structure of the podcasts resource is as follows:
-
-    /podcasts
-
-* The default and maximum limit for returned podcasts is 100
-* Podcasts does not support sort.
-
-    {
-        id: 33581,
-        desc: "Crayola Super Art Coloring Kit for $10",
-        tag: "TAG",
-        price: "$10",
-        part: "",
-        img: "...",
-        loc: "BOTH",
-        confirmed: 1,
-        early: 0,
-        rebate: 0,
-        qty: 1,
-        edchoice: 0,
-        sort: 1323187675,
-        url: "...",
-        store: 1791,
-        keywords: "Crayola Super Art Coloring Kit",
-        local_keywords: "Crayola Super Art Coloring Kit",
-        online_keywords: "Crayola Super Art Coloring Kit"
-    }
 
 ## <font color="#000099">Black Friday</font>
 The structure of the black friday resource is as follows:
