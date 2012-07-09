@@ -540,7 +540,7 @@ The structure of the black friday resource is as follows:
             /<YYYY>
             /search
 
-You can appended /stores, /categories or /brands to any of the above resources to retrieve the associated ancillary content related to the provided content. For example,
+You can appended /stores to any of the above resources to retrieve the associated store content related to the provided content. For example,
 
     /blackfriday/stores
 
@@ -570,16 +570,6 @@ You can appended /stores, /categories or /brands to any of the above resources t
 Retrieve a list of all the brands corresponding to retrieved black friday content.
 
     GET /blackfriday/.../stores
-
-#### Categories
-Retrieve a list of all the categories corresponding to retrieved black friday content.
-
-    GET /blackfriday/.../categories
-
-#### Brands
-Retrieve a list of all the brands corresponding to retrieved black friday content.
-
-    GET /blackfriday/.../brands
 
 # <font color="#000055">Ancillary Content - Categories, Brands, Stores</font>
 
