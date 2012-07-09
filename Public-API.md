@@ -345,7 +345,7 @@ All coupons are formatted like so:
 
     GET /coupons
 
-### <font color="#3333AA">Search For Deals</font>
+### <font color="#3333AA">Search For Coupons</font>
 
     GET /coupons/search?...
 
@@ -375,9 +375,9 @@ Retrieve a list of all the brands corresponding to retrieved coupons.
 The structure of the local deals resource is as follows:
 
     /local
-            /<locale>
+            /<locality>
 
-You can appended /stores or /categories to a call to a locality to retrieve the associated ancillary content related to the provided content. For example,
+You can appended /stores or /categories to a call for a specific locality to retrieve the associated ancillary content related to the provided content. For example,
 
     /local/bay/stores
 
@@ -409,21 +409,21 @@ All local deals are formatted like so:
 
     GET /local
 
-### <font color="#3333AA">Deals for a locale</font>
+### <font color="#3333AA">Deals for a specific locality</font>
 
-    GET /local/<locale>
+    GET /local/<locality>
 
 ### <font color="#3333AA">Local Deal Sub Resources</font>
 
 #### Stores
 Retrieve a list of all the stores corresponding to retrieved local deals.
 
-    GET /local/<locale>/stores
+    GET /local/<locality>/stores
 
 #### Categories
 Retrieve a list of all the categories corresponding to retrieved local deals.
 
-    GET /local/<locale>/categories
+    GET /local/<locality>/categories
 
 ## <font color="#000099">Features</font>
 The structure of the features resource is as follows:
