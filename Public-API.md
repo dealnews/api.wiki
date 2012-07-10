@@ -285,14 +285,17 @@ Equivalent to /deals/edition/&lt;YYYY-MM-DD&gt; using today's date
 #### Search Inputs
 * expired
 * ended
-* masked <font color="red">(really?)</font>
-* categories
-* stores
-* brands
+* editors_choice
+* exclusive
 * min_publication_date
 * max_publication_date
 * min_price
 * max_price
+* promoted
+* categories
+* stores
+* brands
+* keywords
 
 ### <font color="#3333AA">Deals Sub Resources</font>
 
@@ -350,9 +353,10 @@ All coupons are formatted like so:
     GET /coupons/search?...
 
 #### Search Inputs
+* min_publication_date
+* max_publication_date
 * categories
 * stores
-* brands
 
 ### <font color="#3333AA">Coupons Sub Resources</font>
 
