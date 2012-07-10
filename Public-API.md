@@ -322,7 +322,7 @@ You can appended /stores to either of the above resources to retrieve the associ
     /coupons/stores
 
 * The default and maximum limit for returned coupons is 100
-* The valid sort parameters are _hottness_, _expiration_ and _time_. The default value is _time_.
+* The valid sort parameters are _hottness_, _expiration_ and _first_publish_time_. The default value is _first_publish_time_.
 
 All coupons are formatted like so:
 
