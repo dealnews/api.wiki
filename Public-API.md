@@ -423,7 +423,6 @@ Retrieve a list of all the categories corresponding to retrieved local deals.
 The structure of the features resource is as follows:
 
     /features
-            /search
 
 You can appended /stores, /categories or /brands to any of the above resources to retrieve the associated ancillary content related to the provided content. For example,
 
@@ -510,15 +509,6 @@ All features are formatted like so:
 ### <font color="#3333AA">All Features</font>
 
     GET /features
-
-### <font color="#3333AA">Search For Features</font>
-
-    GET /features/search?...
-
-#### Search Inputs
-* categories
-* stores
-* brands
 
 ### <font color="#3333AA">Features Sub Resources</font>
 
