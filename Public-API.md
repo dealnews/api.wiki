@@ -372,7 +372,7 @@ You can appended /stores or /categories to a call for a specific locality to ret
     /local/bay/stores
 
 * The default and maximum limit for returned local deals is 100
-* The valid sort parameters are _hottness_, _expiration_ and _time_. The default value is _time_.
+* The valid sort parameters are _hottness_, _start_time_, _expiring_ and _price_. The default value is _start_time_.
 
 All local deals are formatted like so:
 
