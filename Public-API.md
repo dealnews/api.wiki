@@ -545,7 +545,7 @@ You can appended /stores to any of the above resources to retrieve the associate
     /blackfriday/stores
 
 * The default and maximum limit for returned blackfriday ads is 100
-* The valid sort parameters are _hottness_, _category_ and _time_. The default value is _time_.
+* The valid sort parameters are _hottness_, _datestamp_. The default value is _datestamp_.
 
 ### <font color="#3333AA">All Black Friday Ads</font>
 
