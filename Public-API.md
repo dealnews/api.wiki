@@ -24,7 +24,7 @@ The desired format of the returned API results is specified by providing a Conte
 
 or
 
-    Content-Accept: text/xml
+    Content-Accept: application/xml
 
 # <font color="#000055">REFCODEs</font>
 Along with your API key, dealnews will also provide to you a unique referral code which we refer to as a REFCODE. This REFCODE is included in result URLs which allow you to receive credit for clicks.
