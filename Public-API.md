@@ -198,7 +198,6 @@ Furthermore, you can appended /stores, /categories or /brands to any of the abov
 
     /deals/today/stores
     /deals/edition/2012-07-01/categories
-    /deals/local/baltimore/brands
 
 * The default and maximum limit for returned deals is 100
 * The valid sort parameters are _hotness_, _first_publish_time_, _last_publish_time_ and _price_. The default value is _first_publish_time_.
