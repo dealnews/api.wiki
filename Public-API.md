@@ -571,18 +571,18 @@ Retrieve a list of all the brands corresponding to retrieved black friday conten
 The structure of the stores resource is as follows:
 
     /stores
-            /<store name>
+            /<store id>
 
 
 ## <font color="#000099">Categories</font>
 The structure of the categories resource is as follows:
 
     /categories
-            /<category name>
+            /<category id>
 
 
 ## <font color="#000099">Brands</font>
 The structure of the brands resource is as follows:
 
     /brands
-            /<brand name>
+            /<brand id>
