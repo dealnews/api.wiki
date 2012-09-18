@@ -1,7 +1,7 @@
 # Private API Endpoint
 The base endpoint for all methods is
 
-    https://ask.dealnews.com
+    https://api.dealnews.com
 
 Note that *all* private API requests *must* use HTTPS. Furthermore, all private API responses return JSON encoded data.
 
