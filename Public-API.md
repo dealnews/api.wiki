@@ -1,5 +1,5 @@
 # <font color="#000055">Public API Endpoint</font>
-The dealnews API is a REST_ish_ style web service. See [this article](http://en.wikipedia.org/wiki/REST) for a complete writeup on REST. A key aspect of a REST web service is the concept of resources with uniquely defined URIs. The dealnews API includes several such resources and all are available from the base endpoint:
+The dealnews API is a RESTish style web service. See [this article](http://en.wikipedia.org/wiki/REST) for a complete writeup on REST. A key aspect of a REST web service is the concept of resources with uniquely defined URIs. The dealnews API includes several such resources and all are available from the base endpoint:
 
     https://api.dealnews.com
 
