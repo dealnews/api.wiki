@@ -12,10 +12,10 @@ There are two distinct types of resources that are available in the API. First t
 ## HTTP Verbs
 The only HTTP verb supported is GET. **POST, PUT and DELETE are not supported**.
 
-## Authentication
-An API key is **required** for access to the dealnews API. This API key is provided by dealnews and must be present in the Authentication header as shown in the example below:
+## Authorization
+An API key is **required** for access to the dealnews API. This API key is provided by dealnews and must be present in the Authorization header as shown in the example below:
 
-    Authentication: DN your-api-key-here
+    Authorization: DN your-api-key-here
 
 ## Return Data Formatting
 The desired format of the returned API results is specified by providing a Content-Accept header. If this header is not specified, the results will be returned as JSON. Acceptable formats are JSON and XML, thus valid headers are:
