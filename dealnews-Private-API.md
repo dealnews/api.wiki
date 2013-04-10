@@ -10,15 +10,15 @@ Note that *all* private API requests *must* use HTTPS. Furthermore, all private 
 ## HTTP Verbs
 The dealnews API uses a REST_ish_ style interface. The only HTTP verbs supported are GET and POST. **PUT and DELETE are not supported**.
 
-## Authentication
-The private API authentication is based on the [Amazon S3 Authentication](http://docs.amazonwebservices.com/AmazonS3/latest/dev/S3_Authentication2.html) model.
+## Authorization
+The private API authorization is based on the [Amazon S3 Authentication](http://docs.amazonwebservices.com/AmazonS3/latest/dev/S3_Authentication2.html) model.
 
 An API key and message signature generated from a secret key are required for access to the dealnews API. The API and secret keys are provided by dealnews. The message signature is a HMAC (Hash Message Authentication Code) generated from the request string and the secret key. [Here are instructions](http://github.com/dealnews/api/wiki/HMAC-Generation) on how to generate request signatures for API calls using the secret key.
 
 The HMAC signature generation requires a timestamp. This timestamp must also be present in the request header as x-dn-date and should consist of a full UTC timestamp, e.g. Wed Feb 29 2012 11:56:35 GMT-0600 (CST).
 
     GET /some/path
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
 # Errors
@@ -30,14 +30,14 @@ TBD
 Mobile devices and toolbar installations must register with dealnews to receive an API key which will allow access the API. The different toolbars (Chrome, Firefox and IE) and mobile apps (IOS Black Friday, IOS dealnews, Android Black Friday and Android dealnews) each include a codebase-specific, generic API key (and shared secret key) which allows API calls to request a device-specific api key and the corresponding shared secret key. 
 
     GET /register
-    Authentication: DN generic-api-key:message-signature-hash
+    Authorization: DN generic-api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
 ## <font color="green">Un-register API Key</font>
 On application uninstall, the device will un-register its device-specific key.
 
     GET /unregister
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
 # Account Access
@@ -52,7 +52,7 @@ Attempt to authenticate the user with an email address and password. This reques
 [Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
 
     POST /login
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
@@ -62,7 +62,7 @@ Attempt to authenticate the user with an email address and password. This reques
 Disassociate the device from the user account.
 
     GET /logout
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
 ## <font color="green">Create / Edit / Delete Account</font>
@@ -77,7 +77,7 @@ Create or edit a user account.
 [Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
 
     POST /user
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
@@ -100,7 +100,7 @@ Create or edit a user account.
 [Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
 
     POST /user
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
@@ -109,21 +109,21 @@ Create or edit a user account.
 ### When deleting an account, the POST data must be empty
 
     POST /user
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
 ## <font color="green">Account Information</font>
 Retrieve account information. Also retrieves newsletter settings and summary list of alerts.
 
     GET /user
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
 ## <font color="green">Alert Details</font>
 Retrieve details for an alert.
 
     GET /user/alert/<alert id>
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
 ## <font color="green">Update Alert</font>
@@ -139,7 +139,7 @@ Update alert information. POST data must include key-value pairs of the data to 
 [Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
 
     POST /user/alert/<alert id>
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
@@ -149,7 +149,7 @@ Update alert information. POST data must include key-value pairs of the data to 
 Create a new alert. POST data must include key-value paris of the new alert data. Valid keys are same as for "Update Alert" above. At a minimum, either the keywords or store parameter must be specified.
 
     POST /user/alert
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
@@ -159,14 +159,14 @@ Create a new alert. POST data must include key-value paris of the new alert data
 Delete an alert. When the POST data is empty, this alert will be deleted.
 
     POST /user/alert/<alert id>
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
 ## <font color="green">Set Notify</font>
 Configure a device to receive alerts. This registers a device with dealnews' alert system. The POST data must include the 'aid' key with the devices unique application id as the value:
 
     POST /notify
-    Authentication: DN api-key:message-signature-hash
+    Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
     Content-type: application/x-www-form-urlencoded
 
