@@ -21,8 +21,57 @@ The HMAC signature generation requires a timestamp. This timestamp must also be 
     Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
-# Errors
-TBD
+# Response Code
+All API calls will have a response status returned in the JSON data. The "status" parameter will be a string with three different values:
+
+## success ##
+Success status indicates that the response performed as expected.
+
+## fatal_error ##
+A fatal error occurs when an API-level failure occurs. For example if an invalid key is provided, a "fatal_error" status will be returned. In iOS, this logic happens in the base-level API call queue level, independent of application code.
+
+Along with a status=fatal_error, a "code" parameter will also be provided.
+
+The following shows the fatal_errors and what should be done when the application receives them.
+
+### 1: ERROR_INVALID_CONTENT_ACCEPT ###
+The Content-accept header need not be used. If it is specified, only a value of "application-json" is valid.
+
+### 2: ERROR_INVALID_RESOURCE ###
+This resource is not valid. Please let us know if you are having difficulty locating a resource or if you need this resource to be available.
+
+### 3: ERROR_INVALID_CONFIGURATION ###
+This is a problem on our end. We have been notified.
+
+### 4: ERROR_MISSING_AUTHORIZATION<br>5: ERROR_INVALID_AUTH_FORMAT<br>6: ERROR_INVALID_AUTH_SPEC ###
+These are a problem on your end. (Probably.)
+
+### 7: ERROR_INVALID_API_KEY ###
+If this ever gets sent to your app, you should throw away the key that was used in this request and request another.
+
+### 8: ERROR_INVALID_KEY_TYPE ###
+You are not allowed to be here.
+
+### 9 - 12 ###
+You shouldn't get these.
+
+### 13: ERROR_MISSING_DATE ###
+You must provide x-dn-date for those resources that require full authorization + HMAC.
+
+### 14: ERROR_MISSING_SIGNATURE ###
+You must provide HMLC for private (e.g., user-related) resources.
+
+### 15: ERROR_INVALID_SECRET_KEY ###
+If this ever gets sent to your app, you should throw away the key that was used in this request and request another.
+
+### 16: ERROR_SIGNATURE_MISMATCH ###
+We did not get a correct match on the Authorization header's HMAC.
+
+## error ##
+If an API resource fails for any reason, the status will be "error." An example of this would be when an incorrect username and password are supplied to login.
+If an API call fails for any reason, an error response will be indicated in the JSON response . The error information is provided at the topmost level in the response object.
+
+TBD.
 
 # Automated API Key Creation
 
@@ -180,4 +229,3 @@ Configure a device to receive alerts. This registers a device with dealnews' ale
     Content-type: application/x-www-form-urlencoded
 
     aid=<unique application id>
-
