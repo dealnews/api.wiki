@@ -4,13 +4,13 @@ The response body in any API call can contain an "actions" node that contains an
 *Sample api call's response body*
 
     ...
-    "actions": [
+    actions: [
         {
-            "name":"Display",
-            "id":"uniqueIdForThisAction",
-            "html":"<html>here is some markup</html>",
-            "windowRect":"x,y,w,h",
-            "logOnRender":"y(/n)",
+            name:"Display",
+            id:"uniqueIdForThisAction",
+            html:"<html>here is some markup</html>",
+            windowRect:"x,y,w,h",
+            logOnRender:"y(/n)",
         },
         ...
     ],
