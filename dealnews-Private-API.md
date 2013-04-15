@@ -40,14 +40,14 @@ On application uninstall, the device will un-register its device-specific key.
     Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
-## Ping ##
+## <font color="green">Ping</font> ##
 The application should call the ping endpoint each time it comes to the forefront with the following time constraint. The app should check the time difference between now() and the last time the application came to the forefront to ensure that ping does not get called too often. Simply cycling from app to mail and then directly back to app should not force an additional ping. **Are there any style guidelines on this duration?**
 If not, the minimum time between back to back ping calls should be greater than 5 minutes.
 
     GET /ping
     Authorization: DN api-key
 
-Note that the ping endpoint does not require a HMAC
+Note that the ping endpoint does not require a HMAC in the authorization.
 
 # Account Access
 The private API allows a user to log in to their account and modify user settings. On successful login, the API key is associated with the user account indefinitely.
@@ -180,5 +180,4 @@ Configure a device to receive alerts. This registers a device with dealnews' ale
     Content-type: application/x-www-form-urlencoded
 
     aid=<unique application id>
-
 
