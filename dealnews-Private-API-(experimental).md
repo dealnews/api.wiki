@@ -30,6 +30,7 @@ Note: If at any point the server cannot deliver content or otherwise does not pe
 
 ### Alert ###
 *Command to perform*
+
 When receiving the Alert command, the app will create and show a UIAlertView window with the specified parameters.
 
 *Parameters*
@@ -42,6 +43,7 @@ When receiving the Alert command, the app will create and show a UIAlertView win
 
 ### NoticeScreen ###
 *Command to perform*
+
 When receiving the NoticeScreen command, the app will create a customizable window. It can have a title, a text message, an image as well as ok and cancel buttons. The Title area can have a background color and or image as can the message area and the two buttons.
 
 On iOS, a close button will be overlaid in the upper right hand corner. On android, the system back button shall be used.
@@ -62,4 +64,6 @@ On iOS, a close button will be overlaid in the upper right hand corner. On andro
 * cancelImage:  The background image to use for the button. Optional.
 
 ### UserLogout ###
+*Command to Perform*
+
 The app should immediately log the user out.
