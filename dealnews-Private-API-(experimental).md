@@ -1,43 +1,65 @@
 # Response Commands
-The response body in any API call can contain an "actions" node that contains an array of actions that the application should perform. Furthermore the response will contain any data necessary to perform the action.
+The response body in any API call can contain an "cmd" node that contains an array of commands that the application should perform. Furthermore the response will contain any data necessary to perform the action.
 
 *Sample api call's response body*
 
     ...
-    actions: [
+    cmd: [
         {
-            name:"Display",
-            id:"uniqueIdForThisAction",
-            html:"<html>here is some markup</html>",
-            windowRect:"x,y,w,h",
-            logOnRender:"y(/n)",
+            type:"UserLogout"
+        },
+        {
+            type:"Alert",
+            title: "Hi There!",
+            alert_log: "logout_login_again",
+            message: "We had to log you out since your account password has changed. Please log in again.",
+            okTitle: "Ok",
+            onOk: "ShowLogin",
+            cancelTitle: "Maybe Later",
         },
         ...
     ],
     ...
 
-Note: If at any point the server cannot deliver content or otherwise does not perform as expected, the response to this failure will be to Log the message (currently, flurry) and to present nothing to the user.
+Note: If at any point the server cannot deliver content or otherwise does not perform as expected, the response shall be to Log the message (currently, flurry) and to present nothing to the user.
 
-## Actions ##
+## Commands ##
 *Common Parameters*
-* name: string, uniquely identifies the type of action to perform
-* id: string, uniquely identifies the action
+* type:   string, uniquely identifies the type of action to perform
+* log:    string. The message that will get logged to Flurry.
 
-### Display ###
-*Action to perform*
-When receiving the Display action, the app will create a full screen window. It shall contain a html rendering widget (e.g., UIWebView) with the specified attributes. Note: If the html widget's rectangle does not exactly match the device's full screen rectangle, the region outside their intersection should be semi-transparent and should (not respond to input|close the window). The app will load the HTML into the widget and bring it's window to the forefront once it is ready to be displayed.
+### Alert ###
+*Command to perform*
+When receiving the Alert command, the app will create and show a UIAlertView window with the specified parameters.
+
+*Parameters*
+* title:       The title of the UIAlertView. Optional.
+* alertLog:    The message that will get logged to Flurry. Optional.
+* message:     The message that will get displayed. Required.
+* okTitle:     The text in the Ok Button. Optional.
+* onOk         The action to perform if Ok is clicked. Optional.
+* cancelTitle: The text in the Cancel Button. Required.
+
+### NoticeScreen ###
+*Command to perform*
+When receiving the NoticeScreen command, the app will create a customizable window. It can have a title, a text message, an image as well as ok and cancel buttons. The Title area can have a background color and or image as can the message area and the two buttons.
 
 On iOS, a close button will be overlaid in the upper right hand corner. On android, the system back button shall be used.
 
 *Parameters*
-* html: string, the HTML to load in the web view
-* windowRect: string, the location and size of the window to display: "x,y,w,h"
-* logOnOpen: string, once html has been loaded and displayed, log a message to flurry.
+* noticeLog     The message that will get logged (currently to Flurry). Optional.
+* title         The text title to display. If not specified, the title view will not be displayed. Optional.
+* titleBg       The background color (RGBA) to color the title view. Optional.
+* titleRect     (x,y,w,h) of the title rect. Optional.
+* message       The main text to display. If not specified, the message label will not be displayed. Optional.
+* messageRect   (x,y,w,h) of the message rectangle. Optional.
+* bodyBg        The background color (RGBA) of the body view. Optional.
+* image         The main image to display. If not specified, the Image view will not be displayed. Optional.
+* okTitle:      The text in the Ok Button. Optional.
+* okImage:      The background image to use for the button. Optional.
+* onOk          The action to perform if Ok is clicked. Optional.
+* cancelTitle:  The text in the Cancel Button. Required.
+* cancelImage:  The background image to use for the button. Optional.
 
-**Important** This should be considered an extension of and can be used in conjunction with normal push notifications.
-
-### Logout ###
-The app should immediately log the user out, provide feedback and present the user with a choice to open the login screen. If the user is not logged in, the app should send a logError message to flurry.
-
-*Parameters*
-* message: string, the message to display to the user
+### UserLogout ###
+The app should immediately log the user out.
