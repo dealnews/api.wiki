@@ -11,7 +11,7 @@ The response body in any API call can contain an "cmd" node that contains an arr
         {
             type:"Alert",
             title: "Hi There!",
-            alert_log: "logout_login_again",
+            alertLog: "logout_login_again",
             message: "We had to log you out since your account password has changed. Please log in again.",
             okTitle: "Ok",
             onOk: "ShowLogin",
@@ -35,7 +35,7 @@ When receiving the Alert command, the app will create and show a UIAlertView win
 
 *Parameters*
 * title:       The title of the UIAlertView. Optional.
-* alertLog:    The message that will get logged to Flurry. Optional.
+* alertLog:    The message that will get logged to Flurry. Includes ok or cancel selection choice. Optional.
 * message:     The message that will get displayed. Required.
 * okTitle:     The text in the Ok Button. Optional.
 * onOk         The action to perform if Ok is clicked. Optional.
@@ -49,19 +49,19 @@ When receiving the NoticeScreen command, the app will create a customizable wind
 On iOS, a close button will be overlaid in the upper right hand corner. On android, the system back button shall be used.
 
 *Parameters*
-* noticeLog     The message that will get logged (currently to Flurry). Optional.
+* noticeLog     The message that will get logged (currently to Flurry). Includes ok or cancel selection choice. Optional.
 * title         The text title to display. If not specified, the title view will not be displayed. Optional.
 * titleBg       The background color (RGBA) to color the title view. Optional.
-* titleRect     (x,y,w,h) of the title rect. Optional.
-* message       The main text to display. If not specified, the message label will not be displayed. Optional.
-* messageRect   (x,y,w,h) of the message rectangle. Optional.
-* bodyBg        The background color (RGBA) of the body view. Optional.
-* image         The main image to display. If not specified, the Image view will not be displayed. Optional.
+* mainBg        The background color (RGBA) of the body view. Optional.
+* mainMessage   The main text to display. If not specified, the message label will not be displayed. Optional.
+* mainImage     The main image to display. If not specified, the Image view will not be displayed. Optional.
 * okTitle:      The text in the Ok Button. Optional.
 * okImage:      The background image to use for the button. Optional.
 * onOk          The action to perform if Ok is clicked. Optional.
 * cancelTitle:  The text in the Cancel Button. Required.
 * cancelImage:  The background image to use for the button. Optional.
+/** titleRect     (x,y,w,h) of the title rect. Optional.*/
+/** mainMessageRect   (x,y,w,h) of the message rectangle. Optional.*/
 
 ### UserLogout ###
 *Command to Perform*
