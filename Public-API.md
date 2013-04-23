@@ -202,9 +202,10 @@ Furthermore, you can appended /stores, /categories or /brands to any of the abov
 * The default and maximum limit for returned deals is 100
 * The valid sort parameters are _hotness_, _first_publish_time_, _latest_publish_time_ and _price_. The default value is _first_publish_time_.
 
-All deals are formatted like so:
+If you are a partner, all deals are formatted like so:
 
     {
+        content_type: "ARTICLE",
         id: 591410,
         title: "30 Shark EuroPro Space Saving Hangers w/ 4 Stain Guards for $5 + $5 s&h",
         brief_title: "30 Space Saving Hangers for $5",
@@ -258,6 +259,33 @@ All deals are formatted like so:
         },
         mfg_part_no: "",
         brand: "Shark"
+    }
+
+If you are a device, all deals are formatted like so:
+
+    {
+        content_type: "ARTICLE",
+        id: 698408,
+        title: "Crews Checklite Safety Glasses for 83 cents + free shipping via SYWM",
+        brief_title: "Crews Checklite Safety Glasses for 83 cents",
+        short_link: "...",
+        buy_now_link: "...",
+        pub_date: "Tue, 23 Apr 2013 12:51:26 -0400",
+        description_html: "...",
+        update_date: "Tue, 23 Apr 2013 12:51:26 -0400",
+        updated: "4 min ago",
+        hotness: 0,
+        price_text: "83 cents",
+        editors_choice: "1",
+        comment_count: "0",
+        images: {
+            large: {
+                url: "...",
+                width: "125",
+                height: "93"
+            }
+        },
+        api_link: "https://api.dealnews.com/item/deal/698408"
     }
 
 ### <font color="#3333AA">Current Deals</font>
