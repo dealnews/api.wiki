@@ -612,6 +612,8 @@ The list of top categories can be found at the following resource:
 
     /categories/top
 
+A typical response will look like the following. Each category returned has a link that can be used to fetch the deals for the category.
+
     {
         status: "success",
         datasets: [{
@@ -626,7 +628,7 @@ The list of top categories can be found at the following resource:
                 parent: 0,
                 children: [145, 357],
                 resources: [{
-                    url: "https://api.dealnews.com/categories\/238",
+                    url: "https://api.dealnews.com/categories/238",
                     name: "Automotive",
                     title: "Category data for Automotive",
                     description: "Category data for Automotive",
