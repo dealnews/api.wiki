@@ -1,3 +1,5 @@
+# <font color="red">****OUTDATED. DO NOT USE****</font>
+
 # Public API Endpoint
 The base endpoint for all methods is
 
