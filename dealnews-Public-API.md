@@ -1,4 +1,6 @@
-# <font color="red">****OUTDATED. DO NOT USE****</font>
+
+## <font color="red">OUTDATED. DO NOT USE</font>
+You have been warned.
 
 # Public API Endpoint
 The base endpoint for all methods is
