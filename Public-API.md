@@ -612,6 +612,31 @@ The list of top categories can be found at the following resource:
 
     /categories/top
 
+    {
+        status: "success",
+        datasets: [{
+            name: "categories",
+            type: "array",
+            categories_found: 13,
+            categories_returned: 13,
+            resources: [],
+            categories: [{
+                category_id: 238,
+                name: "Automotive",
+                parent: 0,
+                children: [145, 357],
+                resources: [{
+                    url: "https://api.dealnews.com/categories\/238",
+                    name: "Automotive",
+                    title: "Category data for Automotive",
+                    description: "Category data for Automotive",
+                    tag: "category_page"
+            }]
+        },
+        ...
+        }]
+    }
+
 ## <font color="#000099">Brands</font>
 The structure of the brands resource is as follows:
 
