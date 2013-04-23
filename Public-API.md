@@ -579,6 +579,10 @@ The structure of the categories resource is as follows:
     /categories
             /<category id>
 
+## <font color="#00099">Top Categories</font>
+The list of top categories can be found at the following resource:
+
+    /categories/top
 
 ## <font color="#000099">Brands</font>
 The structure of the brands resource is as follows:
