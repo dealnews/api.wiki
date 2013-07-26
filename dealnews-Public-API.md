@@ -218,14 +218,14 @@ If you are a partner, all deals are formatted like so:
         section_name: "Home, Garden & Pets Deals",
         section_sort: "45",
         hotness: 0,
-        category: [
+        categories: [
             {
                 id: 637,
                 name: "Cleaning & Laundry Supplies",
                 primary: true
             }
         ],
-        store: [
+        stores: [
             {
                 id: 981,
                 name: "JustDeals",
@@ -471,14 +471,14 @@ All features are formatted like so:
         pub_date: "Thu, 05 Jul 2012 11:45:02 -0400",
         expires: "",
         hotness: 0,
-        category: [
+        categories: [
             {
                 id: 634,
                 name: "Best Travel Deals",
                 primary: true
             }
         ],
-        store: [
+        stores: [
             {
                 id: 38659,
                 name: "ShermansTravel",
