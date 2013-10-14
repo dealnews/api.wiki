@@ -200,7 +200,7 @@ Furthermore, you can appended /stores, /categories or /brands to any of the abov
     /deals/edition/2012-07-01/categories
 
 * The default and maximum limit for returned deals is 100
-* The valid sort parameters are _hotness_, _first_publish_time_, _latest_publish_time_ and _price_. The default value is _first_publish_time_.
+* The valid sort parameters are `hotness`, `first_publish_time`, `latest_publish_time` and `price`. The default value is `first_publish_time`.
 
 If you are a partner, all deals are formatted like so:
 
@@ -352,7 +352,7 @@ You can appended /stores to either of the above resources to retrieve the associ
     /coupons/stores
 
 * The default and maximum limit for returned coupons is 100
-* The valid sort parameters are _hottness_, _expiration_ and _first_publish_time_. The default value is _first_publish_time_.
+* The valid sort parameters are `hotness`, `expiration` and `first_publish_time`. The default value is `first_publish_time`.
 
 All coupons are formatted like so:
 
@@ -403,7 +403,7 @@ You can appended /stores or /categories to a call for a specific locality to ret
     /local/bay/stores
 
 * The default and maximum limit for returned local deals is 100
-* The valid sort parameters are _hottness_, _start_time_, _expiring_ and _price_. The default value is _start_time_.
+* The valid sort parameters are `hotness`, `start_time`, `expiring` and `price`. The default value is `start_time`.
 
 All local deals are formatted like so:
 
@@ -566,7 +566,7 @@ You can appended /stores to any of the above resources to retrieve the associate
     /blackfriday/stores
 
 * The default and maximum limit for returned blackfriday ads is 100
-* The valid sort parameters are _hottness_, _datestamp_. The default value is _datestamp_.
+* The valid sort parameters are `hotness`, `datestamp`. The default value is `datestamp`.
 
 ### <font color="#3333AA">All Black Friday Ads</font>
 
