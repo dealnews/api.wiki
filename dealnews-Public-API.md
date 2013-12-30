@@ -303,19 +303,18 @@ Equivalent to /deals/edition/&lt;YYYY-MM-DD&gt; using today's date
     GET /deals/search?...
 
 #### Search Inputs
-* expired
-* ended
-* editors_choice
-* exclusive
-* min_publication_date
-* max_publication_date
-* min_price
-* max_price
-* promoted
-* categories
-* stores
-* brands
-* keywords
+* <strong>expired</strong> - 0 or 1, default: 0 - If non-zero, deals that have passed their expire date will be included in the results.
+* <strong>ended</strong> - 0 or 1, default: 0 - If non-zero, deals that no longer show up on the dealnews.com front page will be included in the results.
+* <strong>editors_choice</strong> - 0 or 1, default: unset - This is a tri-state variable. If the parameter is not specified in the query string, Editor's Choice deals will be included in the results. If the value is 0, no Editor's Choice deals will be included in the results. If the value is 1, only Editor's Choice deals will be returned.
+* <strong>min_publication_date</strong> - YYYY-MM-DD - If set, only deals published after the specified date will be returned.
+* <strong>max_publication_date</strong> - YYYY-MM-DD - If set, only deals published before the specified date will be returned. 
+* <strong>min_price</strong> - floating point value - If set, only deals with a price greater or equal to the value will be returned.
+* <strong>max_price</strong> - floating point value - If set, only deals with a price less or equal to the value will be returned.
+* <strong>promoted</strong> - 0 or 1, default 0 - If non-zero, promoted deals will also be included in the results.
+* <strong>categories</strong> - comma separated integers - If specified, only deals matching the provided category ids will be returned.
+* <strong>stores</strong> - comma separated integers - If specified, only deals matching the provided store ids will be returned.
+* <strong>brands</strong> - comma separated integers - If specified, only deals matching the provided brand ids will be returned.
+* <strong>keywords</strong> - text - If specified only deals matching the given keywords will be returned.
 
 ### <font color="#3333AA">Deals Sub Resources</font>
 
