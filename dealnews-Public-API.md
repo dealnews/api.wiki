@@ -282,6 +282,8 @@ If you are a device, all deals are formatted like so:
         api_link: "https://api.dealnews.com/item/deal/698408"
     }
 
+### Fetching Comments
+
 ### <font color="#3333AA">Current Deals</font>
 
     GET /deals
