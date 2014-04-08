@@ -220,6 +220,10 @@ Delete an alert. When the POST data is empty, this alert will be deleted.
     Authorization: DN api-key:message-signature-hash
     x-dn-date: utc-timestamp
 
+## <font color="green">Save Content</font>
+
+## <font color="green">Remove Saved Content</font>
+
 ## <font color="green">Set Notify</font>
 Configure a device to receive alerts. This registers a device with dealnews' alert system. The POST data must include the 'aid' key with the devices unique application id as the value:
 
