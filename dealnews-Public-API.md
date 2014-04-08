@@ -53,6 +53,7 @@ The following inputs can be provided on the query string for any API call
 * limit - An integer value that limits the number of returned items. A maximum limit is enforced and will be the default limit if one is not provided. The maximum varies depending on the API resource being requested.
 * start - An integer which allows for pagination of returned content if the number of items matched exceeds the number of items returned (the limit).
 * sort - A string value which allows sorting of the returned content. The valid sort values depends on the API resource being requested.
+* promoted - If a non-zero value is specified, then promoted content will be included in any data that is returned
 
 # <font color="#000055">Generalized Output Format</font>
 Regardless of the API call made, there is a common organizational structure for the results. When a list of content is returned, it is contained within a dataset. Within the dataset and alongside the content are fields which describe the dataset and possibly a list of related resources.
