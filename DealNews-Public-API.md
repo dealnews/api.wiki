@@ -689,7 +689,7 @@ Retrieve a list of all the brands corresponding to retrieved features.
 GET /features/brands
 ```
 
-## Black Friday<
+## Black Friday
 
 The structure of the black friday resource is as follows:
 
@@ -701,54 +701,74 @@ The structure of the black friday resource is as follows:
 
 You can appended /stores to any of the above resources to retrieve the associated store content related to the provided content. For example,
 
-    /blackfriday/stores
+```
+/blackfriday/stores
+```
 
 * The default and maximum limit for returned blackfriday ads is 100
 * The valid sort parameters are `hotness`, `datestamp`. The default value is `datestamp`.
 
-### <font color="#3333AA">All Black Friday Ads</font>
+### All Black Friday Ads
 
-    GET /blackfriday
+```
+GET /blackfriday
+```
 
-### <font color="#3333AA">Black Friday Ads for a Specific Year</font>
+### Black Friday Ads for a Specific Year
 
-    GET /blackfriday/YYYY
+```
+GET /blackfriday/YYYY
+```
 
-### <font color="#3333AA">Search For Black Friday Ads</font>
+### Search For Black Friday Ads
 
-    GET /blackfriday/search?...
+```
+GET /blackfriday/search?...
+```
 
 #### Search Inputs
+
 * categories
 * stores
 * brands
 
-### <font color="#3333AA">Black Friday Ads Sub Resources</font>
+### Black Friday Ads Sub Resources
 
 #### Stores
+
 Retrieve a list of all the brands corresponding to retrieved black friday content.
 
-    GET /blackfriday/.../stores
+```
+GET /blackfriday/.../stores
+```
 
-# <font color="#000055">Ancillary Content - Categories, Brands, Stores</font>
+# Ancillary Data - Categories, Brands, Stores
 
-## <font color="#000099">Stores</font>
+## Stores
+
 The structure of the stores resource is as follows:
 
-    /stores
-            /<store id>
+```
+/stores
+    /<store id>
+```
 
+## Categories
 
-## <font color="#000099">Categories</font>
 The structure of the categories resource is as follows:
 
-    /categories
-            /<category id>
+```
+/categories
+    /<category id>
+```
 
-## <font color="#00099">Top Categories</font>
+## Top Categories
+
 The list of top categories can be found at the following resource:
 
-    /categories/top
+```
+/categories/top
+```
 
 A typical response will look like the following. Each category returned has a link that can be used to fetch the deals for the category.
 
@@ -777,8 +797,11 @@ A typical response will look like the following. Each category returned has a li
         }]
     }
 
-## <font color="#000099">Brands</font>
+## Brands
+
 The structure of the brands resource is as follows:
 
-    /brands
-            /<brand id>
+```
+/brands
+    /<brand id>
+```
