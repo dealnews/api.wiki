@@ -438,7 +438,7 @@ You can appended /stores to either of the above resources to retrieve the associ
 * The default and maximum limit for returned coupons is 100
 * The valid sort parameters are `hotness`, `expiration` and `first_publish_time`. The default value is `first_publish_time`.
 
-All coupons are formatted like so:
+If you are a partner, coupons are formatted like so:
 
 ```
 {
@@ -449,6 +449,41 @@ All coupons are formatted like so:
             id: 478,
             name: "AllPosters.com",
             logo: "http://images.dealnews.com/vendors/478-Small-Logo-120-X60-.png",
+            primary: true
+        }
+    ],
+    categories: [
+        {
+            id: "200",
+            name: "Decor",
+            primary: true
+        }
+    ],
+    store_id: 478,
+    store_name: "AllPosters.com",
+    short_store_name: "AllPosters.com",
+    code: "MOTHER25",
+    link: "...",
+    pub_date: "Thu, 10 Apr 2014 17:56:41 -0400",
+    expires: "Wed, 30 Apr 2014 23:59:00 -0400",
+    description_brief: "25% off no min coupon",
+    description: "25% off at AllPosters.com",
+    popularity: "0",
+    notes: "Exclusions apply.",
+    api_link: "https://api.dealnews.com/item/coupon/470553"
+}
+```
+
+If you are a device, coupons are formatted like so:
+
+```
+{
+    content_type: "COUPON",
+    id: 470553,
+    stores: [
+        {
+            id: 478,
+            name: "AllPosters.com",
             primary: true
         }
     ],
@@ -522,26 +557,7 @@ You can appended /stores, /categories or /brands to any of the above resources t
 
 All features are formatted like so:
 
-If you are a partner, all deals are formatted like so:
-
-If you are a device, all deals are formatted like so:
-
-```
-{
-    content_type: "FEATURE",
-    id: 1025658,
-    title: "Go Find Your Fun: Save $142 on a Costa Rica Vacation, Flights to D.C. from $128",
-    brief_title: "Find Your Fun: $142 off a Costa Rica Vacation",
-    short_link: "...",
-    buy_now_link: "...",
-    pub_date: "Thu, 10 Apr 2014 13:07:35 -0400",
-    description_html: "...",
-    why_buy: "Forget relaxation, these travel deals bring the awesome",
-    teaser: "...",
-    update_date: "Thu, 10 Apr 2014 13:07:35 -0400",
-
-    
-```
+If you are a partner, all features are formatted like so:
 
     {
         id: 591119,
@@ -616,33 +632,72 @@ If you are a device, all deals are formatted like so:
         brand: ""
     }
 
-### <font color="#3333AA">All Features</font>
+If you are a device, all features are formatted like so:
 
-    GET /features
+```
+{
+    content_type: "FEATURE",
+    id: 1025658,
+    title: "Go Find Your Fun: Save $142 on a Costa Rica Vacation, Flights to D.C. from $128",
+    brief_title: "Find Your Fun: $142 off a Costa Rica Vacation",
+    short_link: "...",
+    buy_now_link: "...",
+    pub_date: "Thu, 10 Apr 2014 13:07:35 -0400",
+    description_html: "...",
+    why_buy: "Forget relaxation, these travel deals bring the awesome",
+    teaser: "...",
+    update_date: "Thu, 10 Apr 2014 13:07:35 -0400",
+    comment_count: "0",
+    images: {
+        large: {
+            url: "http://s3.dlnws.com/images/products/images/1414000/1414263-large",
+            width: "125",
+            height: "125"
+        }
+    }
+```
 
-### <font color="#3333AA">Features Sub Resources</font>
+### All Features
+
+```
+GET /features
+```
+
+### Features Sub Resources
 
 #### Stores
+
 Retrieve a list of all the brands corresponding to retrieved features.
 
-    GET /features/.../stores
+```
+GET /features/stores
+```
 
 #### Categories
+
 Retrieve a list of all the categories corresponding to retrieved features.
 
-    GET /features/.../categories
+```
+GET /features/categories
+```
 
 #### Brands
+
 Retrieve a list of all the brands corresponding to retrieved features.
 
-    GET /features/.../brands
+```
+GET /features/brands
+```
 
-## <font color="#000099">Black Friday</font>
+## Black Friday<
+
 The structure of the black friday resource is as follows:
 
-    /blackfriday
-            /<YYYY>
-            /search
+```
+/blackfriday
+   /<YYYY>
+   /search
+```
 
 You can appended /stores to any of the above resources to retrieve the associated store content related to the provided content. For example,
 
