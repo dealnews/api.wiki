@@ -259,30 +259,51 @@ If you are a device, all deals are formatted like so:
 
     {
         content_type: "ARTICLE",
-        id: 698408,
-        title: "Crews Checklite Safety Glasses for 83 cents + free shipping via SYWM",
-        brief_title: "Crews Checklite Safety Glasses for 83 cents",
+        id: 1025580,
+        title: "Designer's Collection Memory Foam Bath Mat for $6 + $4 s&h",
+        brief_title: "Memory Foam Bath Mat for $6",
         short_link: "...",
         buy_now_link: "...",
-        pub_date: "Tue, 23 Apr 2013 12:51:26 -0400",
+        pub_date: "Thu, 10 Apr 2014 10:01:39 -0400",
         description_html: "...",
-        update_date: "Tue, 23 Apr 2013 12:51:26 -0400",
-        updated: "4 min ago",
+        description: "...",
+        why_buy: "It's the best deal we could find in any color by $12",
+        full_title_price_start: 47,
+        full_title_price_len: 2,
+        brief_title_price_start: 25,
+        brief_title_price_len: 2,
+        update_date: "Thu, 10 Apr 2014 10:01:39 -0400",
+        updated: "3 min ago",
+        expired: 0,
         hotness: 0,
-        price_text: "83 cents",
-        editors_choice: "1",
+        promoted: 0,
+        store: "Tanga",
+        store_id: 2216
+        category_id: 360,
+        brand: "",
+        price_text: "$6",
+        price_image: "TAG",
+        editors_choice: "0",
         comment_count: "0",
         images: {
             large: {
                 url: "...",
                 width: "125",
-                height: "93"
-            }
+                height: "89"
+            },
+            xlarge: {
+                url: "...",
+                width: "250",
+                height: "179"
+            },
         },
-        api_link: "https://api.dealnews.com/item/deal/698408"
+        api_link: "https://api.dealnews.com/item/deal/1025580",
+        related_link: "https://api.dealnews.com/item/deal/1025580/related",
     }
 
 ### Fetching Comments
+
+### Fetching Related Content
 
 ### <font color="#3333AA">Current Deals</font>
 
