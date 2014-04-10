@@ -1,7 +1,9 @@
 # Private API Endpoint
 The base endpoint for all methods is
 
-    https://api.dealnews.com
+```
+https://api.dealnews.com
+```
 
 Note that *all* private API requests *must* use HTTPS. Furthermore, all private API responses return JSON encoded data.
 
@@ -17,9 +19,11 @@ An API key and message signature generated from a secret key are required for ac
 
 The HMAC signature generation requires a timestamp. This timestamp must also be present in the request header as x-dn-date and should consist of a full UTC timestamp, e.g. Wed Feb 29 2012 11:56:35 GMT-0600 (CST).
 
-    GET /some/path
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
+```
+GET /some/path
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+```
 
 # Response Code
 All API calls will have a response status returned in the JSON data. The "status" parameter will be a string with three different values:
@@ -75,55 +79,63 @@ TBD.
 
 # Automated API Key Creation
 
-## <font color="green">API Key Generation</font>
+## API Key Generation
 Mobile devices and toolbar installations must register with dealnews to receive an API key which will allow access the API. The different toolbars (Chrome, Firefox and IE) and mobile apps (IOS Black Friday, IOS dealnews, Android Black Friday and Android dealnews) each include a codebase-specific, generic API key (and shared secret key) which allows API calls to request a device-specific api key and the corresponding shared secret key. 
 
-    GET /register
-    Authorization: DN generic-api-key:message-signature-hash
-    x-dn-date: utc-timestamp
+```
+GET /register
+Authorization: DN generic-api-key:message-signature-hash
+x-dn-date: utc-timestamp
+```
 
-## <font color="green">Un-register API Key</font>
+## Un-register API Key
 On application uninstall, the device will un-register its device-specific key.
 
-    GET /unregister
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
+```
+GET /unregister
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+```
 
-## <font color="green">Ping</font> ##
+## Ping
 The application should call the ping endpoint each time it comes to the forefront with the following time constraint. The app should check the time difference between now() and the last time the application came to the forefront to ensure that ping does not get called too often. Simply cycling from app to mail and then directly back to app should not force an additional ping. **Are there any style guidelines on this duration?**
 If not, the minimum time between back to back ping calls should be greater than 5 minutes.
 
-    GET /ping
-    Authorization: DN api-key
+```
+GET /ping
+Authorization: DN api-key
+```
 
 Note that the ping endpoint does not require a HMAC in the authorization.
 
 # Account Access
 The private API allows a user to log in to their account and modify user settings. On successful login, the API key is associated with the user account indefinitely.
 
-## <font color="green">Login</font>
+## Login
 Attempt to authenticate the user with an email address and password. This request requires the following parameters to be provided in the POST data:
 
 * email - email address of account holder
 * password - account password
 
-[Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
+```
+POST /login
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+Content-type: application/x-www-form-urlencoded
 
-    POST /login
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
-    Content-type: application/x-www-form-urlencoded
+email=some%40email.com&password=password
+```
 
-    email=some%40email.com&password=password
-
-## <font color="green">Logout</font>
+## Logout
 Disassociate the device from the user account.
 
-    GET /logout
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
+```
+GET /logout
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+```
 
-## <font color="green">Create / Edit / Delete Account</font>
+## Create / Edit / Delete Account
 Create or edit a user account.
 
 ### When creating an account, the POST data must include the following key-value pairs:
@@ -132,14 +144,14 @@ Create or edit a user account.
 * email - email address of account holder
 * password - the password to assign to the account
 
-[Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
+```
+POST /user
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+Content-type: application/x-www-form-urlencoded
 
-    POST /user
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
-    Content-type: application/x-www-form-urlencoded
-
-    name=your%20name&email=some%40email.com&password=password
+name=your%20name&email=some%40email.com&password=password
+```
 
 ### When editing an account, the POST data must include the password and can include any of the following key-value pairs:
 
@@ -155,36 +167,42 @@ Create or edit a user account.
 * email_format - one of HTML or TEXT
 * newsletter_subscriptions - comma delimited list of zero or more of the following: dn_select, dn_daily, dn_blackfriday, dm_select <font color="red">TODO: how to make this list dynamic?</font>
 
-[Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
+```
+POST /user
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+Content-type: application/x-www-form-urlencoded
 
-    POST /user
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
-    Content-type: application/x-www-form-urlencoded
-
-    password=password&...
+password=password&...
+```
 
 ### When deleting an account, the POST data must be empty
 
-    POST /user
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
+```
+POST /user
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+```
 
-## <font color="green">Account Information</font>
+## Account Information
 Retrieve account information. Also retrieves newsletter settings and summary list of alerts.
 
-    GET /user
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
+```
+GET /user
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+```
 
-## <font color="green">Alert Details</font>
+## Alert Details
 Retrieve details for an alert.
 
-    GET /user/alert/<alert id>
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
+```
+GET /user/alert/<alert id>
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+```
 
-## <font color="green">Update Alert</font>
+## Update Alert
 Update alert information. POST data must include key-value pairs of the data to be updated. Valid keys are:
 
 * store - the store id to which the alert is associated
@@ -194,44 +212,50 @@ Update alert information. POST data must include key-value pairs of the data to 
 * all_devices - boolean value indicating the alert should be sent to all mobile devices on file
 * locality - ???? <font color="red">What defines a locality?</font>
 
-[Editor's Note. If this editor's note is absent, the following line doesn't show up as code.]
+```
+POST /user/alert/<alert id>
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+Content-type: application/x-www-form-urlencoded
 
-    POST /user/alert/<alert id>
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
-    Content-type: application/x-www-form-urlencoded
+store=1234&keywords=receiver,audio&...
+```
 
-    store=1234&keywords=receiver,audio&...
-
-## <font color="green">Create Alert</font>
+## Create Alert
 Create a new alert. POST data must include key-value paris of the new alert data. Valid keys are same as for "Update Alert" above. At a minimum, either the keywords or store parameter must be specified.
 
-    POST /user/alert
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
-    Content-type: application/x-www-form-urlencoded
+```
+POST /user/alert
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+Content-type: application/x-www-form-urlencoded
 
-    keywords=receiver,audio&...
+keywords=receiver,audio&...
+```
 
-## <font color="green">Delete alert</font>
+## Delete alert
 Delete an alert. When the POST data is empty, this alert will be deleted.
 
-    POST /user/alert/<alert id>
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
+```
+POST /user/alert/<alert id>
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+```
 
-## <font color="green">Save Content</font>
+## Save Content
 
-## <font color="green">Remove Saved Content</font>
+## Remove Saved Content
 
-## <font color="green">Post a Comment</font>
+## Post a Comment
 
-## <font color="green">Set Notify</font>
+## Set Notify
 Configure a device to receive alerts. This registers a device with dealnews' alert system. The POST data must include the 'aid' key with the devices unique application id as the value:
 
-    POST /notify
-    Authorization: DN api-key:message-signature-hash
-    x-dn-date: utc-timestamp
-    Content-type: application/x-www-form-urlencoded
+```
+POST /notify
+Authorization: DN api-key:message-signature-hash
+x-dn-date: utc-timestamp
+Content-type: application/x-www-form-urlencoded
 
-    aid=<unique application id>
+aid=<unique application id>
+```
