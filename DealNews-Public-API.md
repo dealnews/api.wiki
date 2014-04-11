@@ -771,4 +771,4 @@ All the content for a specific brand can be retrieved by making the following AP
 /brands/<brand id>
 ```
 
-Other than the defaults, the `/brands` call has no additional query string parameters.
+Other than the defaults, the `/brands/<brand id>` call has no additional query string parameters.
