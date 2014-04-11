@@ -6,6 +6,8 @@ The DealNews API is a RESTish style web service. [Wikipedia](http://en.wikipedia
 https://api.dealnews.com
 ```
 
+Note that *all* API requests *must* use HTTPS.
+
 In this document, all resource paths are assumed to be referenced from the base endpoint.
 
 There are two distinct types of resources that are available in the API. First there are _Content_ resources such as deals, coupons and feature articles. Second there are _Ancillary_ resources that consists of stores, categories and brands. Below the top-level resources may be sub-resources allowing for related data to be returned. For example, one can retrieve the list of stores corresponding to the results from a `/deals` call by simply calling `/deals/stores`.
