@@ -97,3 +97,28 @@ All coupons are formatted like so:
     api_link: "https://api.dealnews.com/item/coupon/470553"
 }
 ```
+
+All features are formatted like so:
+
+```
+{
+    content_type: "FEATURE",
+    id: 1025658,
+    title: "Go Find Your Fun: Save $142 on a Costa Rica Vacation, Flights to D.C. from $128",
+    brief_title: "Find Your Fun: $142 off a Costa Rica Vacation",
+    short_link: "...",
+    buy_now_link: "...",
+    pub_date: "Thu, 10 Apr 2014 13:07:35 -0400",
+    description_html: "...",
+    why_buy: "Forget relaxation, these travel deals bring the awesome",
+    teaser: "...",
+    update_date: "Thu, 10 Apr 2014 13:07:35 -0400",
+    comment_count: "0",
+    images: {
+        large: {
+            url: "http://s3.dlnws.com/images/products/images/1414000/1414263-large",
+            width: "125",
+            height: "125"
+        }
+    }
+```
