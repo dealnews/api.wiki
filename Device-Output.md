@@ -62,3 +62,38 @@ All deals are formatted like so:
     ]
 }
 ```
+
+All coupons are formatted like so:
+
+```
+{
+    content_type: "COUPON",
+    id: 470553,
+    stores: [
+        {
+            id: 478,
+            name: "AllPosters.com",
+            primary: true
+        }
+    ],
+    categories: [
+        {
+            id: "200",
+            name: "Decor",
+            primary: true
+        }
+    ],
+    store_id: 478,
+    store_name: "AllPosters.com",
+    short_store_name: "AllPosters.com",
+    code: "MOTHER25",
+    link: "...",
+    pub_date: "Thu, 10 Apr 2014 17:56:41 -0400",
+    expires: "Wed, 30 Apr 2014 23:59:00 -0400",
+    description_brief: "25% off no min coupon",
+    description: "25% off at AllPosters.com",
+    popularity: "0",
+    notes: "Exclusions apply.",
+    api_link: "https://api.dealnews.com/item/coupon/470553"
+}
+```
