@@ -1,6 +1,6 @@
 # Private API Endpoint for Mobile Devices
 
-The DealNews Private API describes the resources that are available for mobile devices to access and update user content. Please start with the [DealNews Public API](https://github.com/dealnews/api/wiki/DealNews-Public-API) as all content-related resources are described therein. The only difference being that some of the content is formatted differently for mobile devices.
+The DealNews Private API describes the resources that are available for mobile devices to access and update user content. Please start with the [DealNews Public API](https://github.com/dealnews/api/wiki/DealNews-Public-API) as all content-related resources are described therein. The only difference being that some of the content is [formatted differently for mobile devices](https://github.com/dealnews/api/wiki/Device-Output).
 
 Note that all API responses for mobile devices return JSON encoded data.
 
