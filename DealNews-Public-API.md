@@ -75,7 +75,7 @@ accept a `refcode` query string parameter and custom REFCODEs should be the
 value of that parameter. Please note that the base of the customized REFCODE
 must match exactly the one DealNews provided to you. Furthermore, the
 customization must follow a single hyphen and can only consist of alpha-numeric
-characters: a-z, A-Z and 0-9.
+characters: a-z, _, -, and 0-9.
 
 # Errors
 
