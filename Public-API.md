@@ -1,0 +1,1 @@
+This page has moved to https://github.com/dealnews/api/wiki/dealnews-Public-API.
